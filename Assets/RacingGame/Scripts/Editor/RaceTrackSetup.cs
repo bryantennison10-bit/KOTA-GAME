@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using TMPro;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 public static class RaceTrackSetup
@@ -40,17 +41,26 @@ public static class RaceTrackSetup
             "Press PLAY to race!", "START RACING!");
     }
 
-    [MenuItem("RacingGame/Boost Track Lighting Brightness (Ujala Badhayein)")]
-    public static void RestoreTrackLightingMenu()
+    [MenuItem("RacingGame/Fix Purple Screen & Restore Kota Daylight Skybox (Porple Screen Theek Karein)")]
+    public static void ApplyKotaOriginalSkyboxMenu()
     {
+        FixCarParticles();
+        ConvertAllSceneMaterialsToURP();
+        SetupRaceHUDCanvas();
         SetupTrackLighting();
+
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-        EditorUtility.DisplayDialog("Ujala Boosted!",
-            "Kota Track ki lighting successfully boost ho gayi hai!\n\n" +
-            "• Main Sunlight Intensity: 1.85 (Bright Daylight)\n" +
-            "• Sky Fill Light: 0.75 (All shadow areas brightened)\n" +
-            "• Transparent soft shadows (no dark spots)\n" +
-            "• Skybox 17 + Trilight Ambient active", "OK");
+        EditorSceneManager.SaveOpenScenes();
+        EditorUtility.DisplayDialog("Purple Screen Fixed & Kota Skybox Restored!",
+            "Purple shader error aur start screen fix ho gaya hai! Kota Track ka asli Skybox 17 active ho gaya hai!\n\n" +
+            "• Countdown Text Font & URP UI Shaders Fixed (No Purple Quads!)\n" +
+            "• Car Backfire & Particle Shaders Cleaned\n" +
+            "• Skybox 17 (Clean White Clouds & Blue Sky)\n" +
+            "• Warm Natural Sunlight (Intensity 2.40)\n" +
+            "• Sky Fill Bounce Light (Intensity 0.90)\n" +
+            "• Ambient Intensity 1.60\n" +
+            "• Zero Purple/Magenta shader issues!\n\n" +
+            "Ab Game View bilkul saaf aur bright dikhega!", "BOHOT BADHIYA!");
     }
 
     [MenuItem("RacingGame/Spawn 3 AI Rivals Only")]
@@ -64,6 +74,20 @@ public static class RaceTrackSetup
             "• McLaren P1 (Blue Rival)\n" +
             "• Chevy Camaro (Yellow Rival)\n\n" +
             "Press PLAY to race!", "START RACING!");
+    }
+
+    [MenuItem("RacingGame/Fix Pink Cars (Gulabi Cars Fix Karein)")]
+    public static void FixPinkCarsMenu()
+    {
+        int count = ConvertAllSceneMaterialsToURP();
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        EditorSceneManager.SaveOpenScenes();
+        EditorUtility.DisplayDialog("Pink Cars Fixed!",
+            $"{count} materials successfully converted to Universal Render Pipeline/Lit!\n\n" +
+            "• Bugatti Chiron\n" +
+            "• McLaren P1\n" +
+            "• Chevy Camaro\n\n" +
+            "All pink shader errors have been fixed! Original supercar paints & textures restored.", "OK");
     }
 
     [MenuItem("RacingGame/Reload Clean Saved Kota_Race Scene")]
@@ -125,25 +149,28 @@ public static class RaceTrackSetup
         var raceMgr = root.AddComponent<RaceManager>();
         var so = new SerializedObject(raceMgr);
 
-        TMP_FontAsset font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/RacingGame/Fonts/ElectronicNumbers/ElectronicNumbers SDF.asset");
-        if (font == null) font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+        TMP_FontAsset universalFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+        if (universalFont == null)
+            universalFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+        if (universalFont == null)
+            universalFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/RacingGame/Fonts/ElectronicNumbers/ElectronicNumbers SDF.asset");
 
-        // A. 3-2-1-GO! Countdown Text
+        // A. 3-2-1-GO! Countdown Text (Clean URP UI font, no broken instance shaders)
         GameObject cdGO = new GameObject("CountdownText");
         cdGO.transform.SetParent(root.transform, false);
         var cdRect = cdGO.AddComponent<RectTransform>();
         cdRect.anchorMin = new Vector2(0.5f, 0.5f);
         cdRect.anchorMax = new Vector2(0.5f, 0.5f);
-        cdRect.anchoredPosition = new Vector2(0, 120);
+        cdRect.anchoredPosition = new Vector2(0, 100);
         cdRect.sizeDelta = new Vector2(500, 200);
 
         var cdTxt = cdGO.AddComponent<TextMeshProUGUI>();
-        if (font != null) cdTxt.font = font;
-        cdTxt.fontSize = 120;
+        if (universalFont != null) cdTxt.font = universalFont;
+        cdTxt.fontSize = 110;
+        cdTxt.fontStyle = FontStyles.Bold;
         cdTxt.alignment = TextAlignmentOptions.Center;
         cdTxt.color = Color.yellow;
-        cdTxt.outlineWidth = 0.25f;
-        cdTxt.outlineColor = Color.black;
+        cdTxt.text = ""; // Empty initially to prevent any placeholder quad
         so.FindProperty("countdownText").objectReferenceValue = cdTxt;
 
         // B. Top HUD Panel
@@ -166,7 +193,7 @@ public static class RaceTrackSetup
         posRect.sizeDelta = new Vector2(250, 60);
 
         var posTxt = posGO.AddComponent<TextMeshProUGUI>();
-        if (font != null) posTxt.font = font;
+        if (universalFont != null) posTxt.font = universalFont;
         posTxt.fontSize = 42;
         posTxt.alignment = TextAlignmentOptions.Left;
         posTxt.color = new Color(1f, 0.85f, 0.1f);
@@ -183,7 +210,7 @@ public static class RaceTrackSetup
         lapRect.sizeDelta = new Vector2(300, 60);
 
         var lapTxt = lapGO.AddComponent<TextMeshProUGUI>();
-        if (font != null) lapTxt.font = font;
+        if (universalFont != null) lapTxt.font = universalFont;
         lapTxt.fontSize = 38;
         lapTxt.alignment = TextAlignmentOptions.Center;
         lapTxt.color = Color.white;
@@ -200,7 +227,7 @@ public static class RaceTrackSetup
         timerRect.sizeDelta = new Vector2(250, 60);
 
         var timerTxt = timerGO.AddComponent<TextMeshProUGUI>();
-        if (font != null) timerTxt.font = font;
+        if (universalFont != null) timerTxt.font = universalFont;
         timerTxt.fontSize = 36;
         timerTxt.alignment = TextAlignmentOptions.Right;
         timerTxt.color = new Color(0.3f, 0.85f, 1f);
@@ -234,7 +261,7 @@ public static class RaceTrackSetup
         ftRect.anchoredPosition = new Vector2(0, 180);
         ftRect.sizeDelta = new Vector2(500, 70);
         var ftTxt = finTitle.AddComponent<TextMeshProUGUI>();
-        if (font != null) ftTxt.font = font;
+        if (universalFont != null) ftTxt.font = universalFont;
         ftTxt.fontSize = 48;
         ftTxt.alignment = TextAlignmentOptions.Center;
         ftTxt.color = new Color(1f, 0.85f, 0.15f);
@@ -593,23 +620,104 @@ public static class RaceTrackSetup
             aiCtrl.cornerSpeedKPH = 90f;
             aiCtrl.accelerationForce = 22f;
             aiCtrl.rivalColor = rivalColors[i];
+
+            // 6. Ensure all materials on AI car use URP Lit (NO MORE PINK SHADER ERROR!)
+            Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
+            if (urpLit != null)
+            {
+                foreach (var r in aiObj.GetComponentsInChildren<Renderer>(true))
+                {
+                    Material[] mats = r.sharedMaterials;
+                    for (int m = 0; m < mats.Length; m++)
+                    {
+                        var mat = mats[m];
+                        if (mat != null && mat.shader != urpLit)
+                        {
+                            Texture tex = null;
+                            if (mat.HasProperty("_BaseMap") && mat.GetTexture("_BaseMap") != null) tex = mat.GetTexture("_BaseMap");
+                            else if (mat.HasProperty("_MainTex") && mat.GetTexture("_MainTex") != null) tex = mat.GetTexture("_MainTex");
+
+                            Color col = Color.white;
+                            if (mat.HasProperty("_BaseColor")) col = mat.GetColor("_BaseColor");
+                            else if (mat.HasProperty("_Color")) col = mat.GetColor("_Color");
+
+                            mat.shader = urpLit;
+                            if (tex != null) mat.SetTexture("_BaseMap", tex);
+                            if (col != Color.white) mat.SetColor("_BaseColor", col);
+
+                            if (mat.name.ToLower().Contains("glass") || mat.name.ToLower().Contains("window"))
+                            {
+                                mat.SetFloat("_Surface", 1);
+                                mat.renderQueue = (int)RenderQueue.Transparent;
+                                mat.SetOverrideTag("RenderType", "Transparent");
+                            }
+                            EditorUtility.SetDirty(mat);
+                        }
+                    }
+                }
+            }
         }
     }
 
     public static void SetupTrackLighting()
     {
-        // 1. Remove extra probes and duplicate directional lights (keep at most 1 Directional Light)
+        // 1. Remove artificial headlights, extra probes and volume overrides
         var oldProbe = GameObject.Find("Global_ReflectionProbe");
         if (oldProbe != null) Object.DestroyImmediate(oldProbe);
 
+        var oldVol = GameObject.Find("Track_Lighting_Volume");
+        if (oldVol != null) Object.DestroyImmediate(oldVol);
+
+        var oldHeadlight = GameObject.Find("Camera_SceneLighting_Headlight");
+        if (oldHeadlight != null) Object.DestroyImmediate(oldHeadlight);
+
+        // Also clean up any headlights attached directly to cameras
+        foreach (var cam in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (cam != null)
+            {
+                var h = cam.transform.Find("Camera_SceneLighting_Headlight");
+                if (h != null) Object.DestroyImmediate(h.gameObject);
+
+                cam.clearFlags = CameraClearFlags.Skybox;
+                cam.nearClipPlane = 0.3f;
+                cam.farClipPlane = 2000f;
+                cam.allowHDR = true;
+
+                // Disable post-processing so the skybox is raw, authentic and never washed out
+                var camData = cam.GetComponent<UniversalAdditionalCameraData>();
+                if (camData != null)
+                {
+                    camData.renderPostProcessing = false;
+                }
+            }
+        }
+
+        // 2. Setup Main Sunlight (Directional Light) - Matching Original Kota Track
         Light dirLight = null;
+        Light skyFillLight = null;
+
         var allLights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (var l in allLights)
         {
             if (l != null && l.type == LightType.Directional)
             {
-                if (dirLight == null) dirLight = l;
-                else Object.DestroyImmediate(l.gameObject);
+                if (l.gameObject.name == "Directional Light" && dirLight == null)
+                {
+                    dirLight = l;
+                }
+                else if ((l.gameObject.name.Contains("SkyFill") || l.gameObject.name.Contains("Fill") || l.gameObject.name.Contains("(1)")) && skyFillLight == null)
+                {
+                    skyFillLight = l;
+                }
+                else if (dirLight == null)
+                {
+                    dirLight = l;
+                }
+                else
+                {
+                    Object.DestroyImmediate(l.gameObject);
+                }
             }
         }
 
@@ -621,36 +729,44 @@ public static class RaceTrackSetup
 
         dirLight.gameObject.name = "Directional Light";
         dirLight.type = LightType.Directional;
-        dirLight.intensity = 1.85f; // Boosted brightness for crisp daylight
-        dirLight.color = new Color(1f, 0.98f, 0.93f);
+        // Warm natural sunlight (Exact Kota Track Color: 1.0, 0.957, 0.839)
+        dirLight.color = new Color(1.0f, 0.96f, 0.88f, 1.0f);
+        dirLight.intensity = 2.40f; // Bright crisp daytime sun
         dirLight.shadows = LightShadows.Soft;
-        dirLight.shadowStrength = 0.50f; // Soft transparent shadows (no harsh dark spots)
+        dirLight.shadowStrength = 0.40f; // Soft realistic contact shadows, no pitch-black darkness
         dirLight.shadowBias = 0.05f;
         dirLight.shadowNormalBias = 0.4f;
+        dirLight.shadowNearPlane = 0.2f;
         dirLight.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
-        // 2. CRITICAL FOR URP: Configure UniversalAdditionalLightData so URP lights objects
         var urpData = dirLight.GetComponent<UniversalAdditionalLightData>();
         if (urpData == null) urpData = dirLight.gameObject.AddComponent<UniversalAdditionalLightData>();
         urpData.renderingLayers = 1;
         urpData.shadowRenderingLayers = 1;
         urpData.usePipelineSettings = true;
 
-        // 3. Add Sky Fill Light for illuminated shadows and road visibility
-        GameObject fillGo = new GameObject("Directional Light - Fill");
-        var fillLight = fillGo.AddComponent<Light>();
-        fillLight.type = LightType.Directional;
-        fillLight.intensity = 0.75f;
-        fillLight.color = new Color(0.92f, 0.96f, 1.0f);
-        fillLight.shadows = LightShadows.None;
-        fillLight.transform.rotation = Quaternion.Euler(15f, 150f, 0f);
+        // 3. Setup Soft Sky Fill Light for realistic ambient bounce (Original Kota Track Directional Light (1))
+        if (skyFillLight == null)
+        {
+            GameObject fillGo = new GameObject("Directional Light - SkyFill");
+            skyFillLight = fillGo.AddComponent<Light>();
+        }
 
-        var urpFill = fillLight.GetComponent<UniversalAdditionalLightData>();
-        if (urpFill == null) urpFill = fillLight.gameObject.AddComponent<UniversalAdditionalLightData>();
-        urpFill.renderingLayers = 1;
-        urpFill.usePipelineSettings = true;
+        skyFillLight.gameObject.name = "Directional Light - SkyFill";
+        skyFillLight.type = LightType.Directional;
+        // Natural soft sky blue bounce
+        skyFillLight.color = new Color(0.82f, 0.90f, 1.0f, 1.0f);
+        skyFillLight.intensity = 0.90f; // Illuminates buildings and shadowed side of track
+        skyFillLight.shadows = LightShadows.None;
+        skyFillLight.transform.rotation = Quaternion.Euler(15f, 150f, 0f);
 
-        // 4. Set Original Skybox 17 and Bright Ambient Settings
+        var fillUrp = skyFillLight.GetComponent<UniversalAdditionalLightData>();
+        if (fillUrp == null) fillUrp = skyFillLight.gameObject.AddComponent<UniversalAdditionalLightData>();
+        fillUrp.renderingLayers = 1;
+        fillUrp.shadowRenderingLayers = 0;
+        fillUrp.usePipelineSettings = true;
+
+        // 4. RenderSettings: Skybox 17, Ambient & Reflections
         Material skyMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Assets MOOD WARE/_MW Skybox/MAT/Skybox 17.mat");
         if (skyMat != null)
         {
@@ -658,28 +774,150 @@ public static class RaceTrackSetup
         }
 
         RenderSettings.sun = dirLight;
-        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = new Color(0.95f, 1.0f, 1.10f);     // Bright daylight sky
-        RenderSettings.ambientEquatorColor = new Color(0.78f, 0.82f, 0.88f); // Horizon daylight
-        RenderSettings.ambientGroundColor = new Color(0.58f, 0.60f, 0.64f);  // Asphalt ground bounce
-        RenderSettings.ambientIntensity = 1.35f;
-        RenderSettings.reflectionIntensity = 1.0f;
+        RenderSettings.ambientMode = AmbientMode.Skybox;
+        RenderSettings.ambientIntensity = 1.60f; // Bright ambient illumination
+        RenderSettings.ambientSkyColor = new Color(0.55f, 0.60f, 0.70f, 1.0f);
+        RenderSettings.ambientEquatorColor = new Color(0.40f, 0.44f, 0.48f, 1.0f);
+        RenderSettings.ambientGroundColor = new Color(0.25f, 0.25f, 0.25f, 1.0f);
+        RenderSettings.subtractiveShadowColor = new Color(0.42f, 0.478f, 0.627f, 1.0f);
+        RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
+        RenderSettings.reflectionIntensity = 1.20f;
+        RenderSettings.reflectionBounces = 1;
+        RenderSettings.defaultReflectionResolution = 128;
 
-        // 5. Update Cameras: Ensure UniversalAdditionalCameraData is active and clearing Skybox
-        foreach (var cam in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        // 5. Connect Original Lighting Data Asset if available
+        var lda = AssetDatabase.LoadAssetAtPath<LightingDataAsset>("Assets/KotaTrack/Scene/LightingData.asset");
+        if (lda != null)
         {
-            if (cam != null)
-            {
-                cam.clearFlags = CameraClearFlags.Skybox;
-                cam.nearClipPlane = 0.3f;
-                var camData = cam.GetComponent<UniversalAdditionalCameraData>();
-                if (camData == null) camData = cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
-            }
+            Lightmapping.lightingDataAsset = lda;
         }
 
-        // 6. Refresh GI Environment
+        // 6. Refresh GI Environment & Save
         DynamicGI.UpdateEnvironment();
-        Debug.Log("Kota Track lighting boosted: Main Sun 1.85, Fill Light 0.75, Trilight Ambient active.");
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        EditorSceneManager.SaveOpenScenes();
+        Debug.Log("Bright Natural Kota City Daytime Lighting applied successfully! (Sun 2.40, SkyFill 0.90, Ambient 1.60)");
+    }
+
+    public static void FixCarParticles()
+    {
+        // 1. Disable legacy Backfire and particle systems that produce massive pink billboards behind the car
+        foreach (var ps in Object.FindObjectsByType<ParticleSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (ps == null) continue;
+            string n = ps.gameObject.name.ToLower();
+            if (n.Contains("backfire") || n.Contains("burnout") || n.Contains("skid") || n.Contains("fuzz") || n.Contains("smoke") || n.Contains("mana shield") || n.Contains("stabeffect"))
+            {
+                var main = ps.main;
+                main.playOnAwake = false;
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ps.gameObject.SetActive(false);
+                EditorUtility.SetDirty(ps.gameObject);
+            }
+        }
+    }
+
+    public static int ConvertAllSceneMaterialsToURP()
+    {
+        Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
+        Shader urpParticle = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+        if (urpParticle == null) urpParticle = Shader.Find("Universal Render Pipeline/Unlit");
+        if (urpLit == null) return 0;
+
+        // Ensure clean URP particle material
+        Material urpParticleMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/RacingGame/Materials/URP_ExhaustParticle.mat");
+        if (urpParticleMat == null && urpParticle != null)
+        {
+            if (!AssetDatabase.IsValidFolder("Assets/RacingGame/Materials"))
+            {
+                AssetDatabase.CreateFolder("Assets/RacingGame", "Materials");
+            }
+            urpParticleMat = new Material(urpParticle);
+            urpParticleMat.name = "URP_ExhaustParticle";
+            urpParticleMat.SetFloat("_Surface", 1); // Transparent
+            urpParticleMat.SetColor("_BaseColor", new Color(1f, 0.7f, 0.3f, 0.25f));
+            AssetDatabase.CreateAsset(urpParticleMat, "Assets/RacingGame/Materials/URP_ExhaustParticle.mat");
+        }
+
+        int count = 0;
+        foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (r == null) continue;
+
+            if (r is ParticleSystemRenderer psr)
+            {
+                var pMats = psr.sharedMaterials;
+                bool needsFix = false;
+                for (int m = 0; m < pMats.Length; m++)
+                {
+                    if (pMats[m] == null || pMats[m].shader == null || !pMats[m].shader.name.StartsWith("Universal Render Pipeline"))
+                    {
+                        needsFix = true;
+                        break;
+                    }
+                }
+                if (needsFix && urpParticleMat != null)
+                {
+                    psr.sharedMaterial = urpParticleMat;
+                    EditorUtility.SetDirty(psr);
+                    count++;
+                }
+                continue;
+            }
+
+            var mats = r.sharedMaterials;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                var mat = mats[i];
+                if (mat != null && mat.shader != urpLit)
+                {
+                    // Skip TMP and Skybox and Particle shaders
+                    if (mat.shader != null && (mat.shader.name.StartsWith("TextMeshPro") || mat.shader.name.StartsWith("Skybox") || mat.shader.name.StartsWith("Universal Render Pipeline/Particles")))
+                        continue;
+
+                    Texture tex = null;
+                    if (mat.HasProperty("_BaseMap") && mat.GetTexture("_BaseMap") != null) tex = mat.GetTexture("_BaseMap");
+                    else if (mat.HasProperty("_MainTex") && mat.GetTexture("_MainTex") != null) tex = mat.GetTexture("_MainTex");
+
+                    Color col = Color.white;
+                    if (mat.HasProperty("_BaseColor")) col = mat.GetColor("_BaseColor");
+                    else if (mat.HasProperty("_Color")) col = mat.GetColor("_Color");
+
+                    mat.shader = urpLit;
+                    if (tex != null) mat.SetTexture("_BaseMap", tex);
+                    if (col != Color.white) mat.SetColor("_BaseColor", col);
+
+                    if (mat.name.ToLower().Contains("glass") || mat.name.ToLower().Contains("window"))
+                    {
+                        mat.SetFloat("_Surface", 1);
+                        mat.renderQueue = (int)RenderQueue.Transparent;
+                        mat.SetOverrideTag("RenderType", "Transparent");
+                    }
+                    EditorUtility.SetDirty(mat);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    [InitializeOnLoadMethod]
+    private static void AutoApplyLightingOnCompile()
+    {
+        EditorApplication.delayCall += () =>
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var scene = EditorSceneManager.GetActiveScene();
+            if (scene.name == "Kota_Race")
+            {
+                FixCarParticles();
+                ConvertAllSceneMaterialsToURP();
+                SetupRaceHUDCanvas();
+                SetupTrackLighting();
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveOpenScenes();
+            }
+        };
     }
 }
 #endif

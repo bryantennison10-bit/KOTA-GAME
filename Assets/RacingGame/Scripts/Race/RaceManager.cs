@@ -119,9 +119,13 @@ public class RaceManager : MonoBehaviour
         if (playerCar != null) playerCar.enabled = false; // Freeze player controls during countdown
         foreach (var ai in aiRacers) if (ai != null) ai.SetRaceStarted(false);
 
-        if (countdownText != null) countdownText.gameObject.SetActive(true);
+        if (countdownText != null)
+        {
+            countdownText.text = "";
+            countdownText.gameObject.SetActive(true);
+        }
 
-        yield return new WaitForSeconds(0.6f);
+        yield return new WaitForSeconds(0.3f);
 
         // 3
         SetCountdownText("3", Color.red, 1.2f);
@@ -136,14 +140,18 @@ public class RaceManager : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
 
         // GO!
-        SetCountdownText("GO!", Color.green, 1.6f);
+        SetCountdownText("GO!", Color.green, 1.4f);
         IsRaceStarted = true;
         if (playerCar != null) playerCar.enabled = true;
         FindRacers();
         foreach (var ai in aiRacers) if (ai != null) ai.SetRaceStarted(true);
 
-        yield return new WaitForSeconds(1.2f);
-        if (countdownText != null) countdownText.gameObject.SetActive(false);
+        yield return new WaitForSeconds(1.0f);
+        if (countdownText != null)
+        {
+            countdownText.text = "";
+            countdownText.gameObject.SetActive(false);
+        }
     }
 
     private void SetCountdownText(string text, Color col, float scale)
