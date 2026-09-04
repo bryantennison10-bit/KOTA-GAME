@@ -20,6 +20,10 @@ public class UserControl : MonoBehaviour
     float currentHorizontal = 0f;
     float currentVertical = 0f;
 
+    public float Horizontal => currentHorizontal;
+    public float Vertical => currentVertical;
+    public bool Brake => (Keyboard.current != null && Keyboard.current.spaceKey.isPressed) || (car != null && car.IsHandBrake);
+
     [Header("Input Smoothing")]
     [SerializeField] float steerSensitivity = 6.0f;
     [SerializeField] float accelSensitivity = 2.2f; // Smooth gentle progressive throttle

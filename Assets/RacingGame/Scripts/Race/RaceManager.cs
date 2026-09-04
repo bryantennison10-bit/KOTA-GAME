@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -60,6 +60,12 @@ public class RaceManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+        CurrentLap = 1;
+        halfTrackPassed = false;
+        IsRaceFinished = false;
+        IsRaceStarted = false;
+
         FindRacers();
         SetupFinishButtons();
 
@@ -78,7 +84,7 @@ public class RaceManager : MonoBehaviour
         {
             var p = GameObject.FindWithTag("Player");
             if (p != null) playerCar = p.GetComponent<CarController>();
-            if (playerCar == null) playerCar = Object.FindFirstObjectByType<CarController>();
+            if (playerCar == null) playerCar = Object.FindAnyObjectByType<CarController>();
         }
 
         aiRacers.Clear();
@@ -133,6 +139,7 @@ public class RaceManager : MonoBehaviour
         SetCountdownText("GO!", Color.green, 1.6f);
         IsRaceStarted = true;
         if (playerCar != null) playerCar.enabled = true;
+        FindRacers();
         foreach (var ai in aiRacers) if (ai != null) ai.SetRaceStarted(true);
 
         yield return new WaitForSeconds(1.2f);
@@ -162,19 +169,19 @@ public class RaceManager : MonoBehaviour
 
     private void UpdateHud()
     {
-        // 1. Timer Display (MM:SS.ms)
-        if (timerText != null)
-        {
-            int min = (int)(raceTime / 60f);
-            int sec = (int)(raceTime % 60f);
-            int ms = (int)((raceTime * 100f) % 100f);
-            timerText.text = string.Format("{0:00}:{1:00}.{2:00}", min, sec, ms);
-        }
-
-        // 2. Lap Display
+        // 1. Lap Counter Display
         if (lapCounterText != null)
         {
-            lapCounterText.text = string.Format("LAP {0}/{1}", Mathf.Min(CurrentLap, totalLaps), totalLaps);
+            lapCounterText.text = string.Format("LAP  {0}/{1}", Mathf.Clamp(CurrentLap, 1, totalLaps), totalLaps);
+        }
+
+        // 2. Stopwatch Timer Display: mm:ss.ff
+        if (timerText != null)
+        {
+            int minutes = Mathf.FloorToInt(raceTime / 60f);
+            int seconds = Mathf.FloorToInt(raceTime % 60f);
+            int fraction = Mathf.FloorToInt((raceTime * 100f) % 100f);
+            timerText.text = string.Format("{0:00}:{1:00}.{2:00}", minutes, seconds, fraction);
         }
 
         // 3. Position Display
@@ -190,12 +197,10 @@ public class RaceManager : MonoBehaviour
     {
         if (playerCar == null) return;
 
-        // Player total progress calculation (current lap + circuit progress)
         int aheadCount = 0;
-        var circuit = Object.FindFirstObjectByType<WaypointCircuit>();
-        if (circuit != null)
+        var circuit = Object.FindAnyObjectByType<WaypointCircuit>();
+        if (circuit != null && circuit.Waypoints != null && circuit.Waypoints.Count > 0)
         {
-            // Estimate player progress distance on track
             float playerDist = EstimateCarProgress(playerCar.transform.position, circuit);
             float playerTotalScore = (CurrentLap - 1) * circuit.Length + playerDist;
 
@@ -203,8 +208,21 @@ public class RaceManager : MonoBehaviour
             {
                 if (ai != null)
                 {
-                    float aiScore = ai.CurrentProgress;
+                    float aiScore = (ai.CurrentProgress / circuit.Waypoints.Count) * circuit.Length;
                     if (aiScore > playerTotalScore) aheadCount++;
+                }
+            }
+        }
+        else
+        {
+            Vector3 refForward = playerCar.transform.forward;
+            Vector3 refPos = playerCar.transform.position;
+            foreach (var ai in aiRacers)
+            {
+                if (ai != null)
+                {
+                    float forwardOffset = Vector3.Dot(ai.transform.position - refPos, refForward);
+                    if (forwardOffset > 1.5f) aheadCount++;
                 }
             }
         }
@@ -238,8 +256,9 @@ public class RaceManager : MonoBehaviour
     {
         if (!IsRaceStarted || IsRaceFinished) return;
 
-        // Ensure player went around the track (halfway checkpoint passed)
-        if (!halfTrackPassed && CurrentLap > 1) return;
+        // Player must have completed the lap and passed halfway checkpoint!
+        // At race start, halfTrackPassed is false, so crossing the starting line will NOT finish the lap.
+        if (!halfTrackPassed) return;
         halfTrackPassed = false;
 
         // Record Best Lap

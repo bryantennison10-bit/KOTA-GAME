@@ -20,7 +20,7 @@ public class HUDController : MonoBehaviour
     void Start()
     {
         if (autoFindCar)
-            car = FindFirstObjectByType<CarController>();
+            car = FindAnyObjectByType<CarController>();
     }
 
     void Update()

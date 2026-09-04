@@ -25,6 +25,7 @@ public struct Wheel
     {
         get
         {
+            if (WheelCollider == null) return null;
             if (m_PGWC == null)
                 m_PGWC = WheelCollider.GetComponent<PG_WheelCollider>();
             if (m_PGWC == null)
@@ -39,6 +40,7 @@ public struct Wheel
     /// <summary>Physics update — call from FixedUpdate.</summary>
     public void FixedUpdate()
     {
+        if (WheelCollider == null) return;
         if (WheelCollider.GetGroundHit(out Hit))
         {
             CurrentForwardSlip  = (CurrentForwardSlip  + Mathf.Abs(Hit.forwardSlip))  / 2f;
@@ -54,7 +56,7 @@ public struct Wheel
     /// <summary>Visual update — syncs mesh to WheelCollider pose. Call from Update.</summary>
     public void UpdateVisual()
     {
-        if (WheelView == null) return;
+        if (WheelView == null || WheelCollider == null) return;
         WheelCollider.GetWorldPose(out Vector3 pos, out Quaternion rot);
         WheelView.SetPositionAndRotation(pos, rot);
     }

@@ -36349,7 +36349,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5169423170348189301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38b34ffd0c5656740b43e9fa42beddcc, type: 3}
+  m_Script: {fileID: 11500000, guid: 45d2fcf7f8ba489478b6f4476783d018, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarAudio
   engineIdleClip: {fileID: 0}
@@ -36370,7 +36370,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5169423170348189301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a959940b970ea949966506c81196cb9, type: 3}
+  m_Script: {fileID: 11500000, guid: aeb67c03a9a7bb745b02d885278296b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UserControl
   steerSensitivity: 6
@@ -36384,7 +36384,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5169423170348189301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fb12b54cbf765b47afa84aaeb8b7b63, type: 3}
+  m_Script: {fileID: 11500000, guid: f1d204033c4a67b4f868a9a1a2715013, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarController
   FrontLeftWheel:

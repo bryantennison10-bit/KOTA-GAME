@@ -24,15 +24,8 @@ public static class SetupKotaPlayableScene
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         scene.name = "Kota_Race";
 
-        // 1. Lighting
-        var lightGo = new GameObject("Directional Light");
-        var light = lightGo.AddComponent<Light>();
-        light.type = LightType.Directional;
-        light.intensity = 1.3f;
-        light.shadows = LightShadows.Soft;
-        light.color = new Color(1f, 0.96f, 0.88f);
-        lightGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-        RenderSettings.ambientLight = new Color(0.4f, 0.42f, 0.45f);
+        // 1. Setup Original Bright Track Lighting & Atmosphere
+        RaceTrackSetup.SetupTrackLighting();
 
         // 2. Track Instance
         GameObject trackInstance = (GameObject)PrefabUtility.InstantiatePrefab(trackModel);
@@ -52,13 +45,6 @@ public static class SetupKotaPlayableScene
             }
         }
         Debug.Log($"Added {colliderCount} MeshColliders to Kota track.");
-
-        // 3. Skybox (if available)
-        Material skyMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Assets MOOD WARE/_MW Skybox/MAT/Skybox 17.mat");
-        if (skyMat != null)
-        {
-            RenderSettings.skybox = skyMat;
-        }
 
         // 4. Exact Kota track road coordinates provided by user
         Vector3 spawnPos = new Vector3(253.2f, -2.48f, 0f);

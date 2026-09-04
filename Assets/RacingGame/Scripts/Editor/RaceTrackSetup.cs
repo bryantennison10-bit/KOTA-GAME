@@ -1,9 +1,10 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using TMPro;
+using UnityEngine.Rendering.Universal;
 
 public static class RaceTrackSetup
 {
@@ -19,46 +20,89 @@ public static class RaceTrackSetup
         // 3. Setup Race HUD & Finish Victory Canvas
         SetupRaceHUDCanvas();
 
-        // 4. Spawn AI Competitor Cars on Starting Grid
+        // 4. Spawn 3 Different AI Competitor Cars on Starting Grid
         SpawnAICompetitors();
 
+        // 5. Setup Bright Realistic Original Lighting & Atmosphere
+        SetupTrackLighting();
+
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-        Debug.Log("Complete Race System (Countdown, Laps, Leaderboard, AI Rivals, Checkpoints) setup successfully!");
+        Debug.Log("Complete Race System (Countdown, Laps, Leaderboard, AI Rivals, Checkpoints, Lighting) setup successfully!");
 
         EditorUtility.DisplayDialog("Race System Ready!",
             "Complete Race System has been loaded on Kota Track!\n\n" +
-            "â€¢ 3-2-1-GO! Countdown\n" +
-            "â€¢ AI Competitor Racers on the starting grid\n" +
-            "â€¢ Live Lap & Position (P1/P2/P3) Tracking\n" +
-            "â€¢ Start/Finish Line with victory slow-motion\n\n" +
+            "• 3-2-1-GO! Countdown\n" +
+            "• 3 Different AI Rivals (Bugatti Chiron, McLaren P1, Camaro SS) on starting grid!\n" +
+            "• Original Bright Daylight, Skybox & Lighting Restored!\n" +
+            "• Autonomous Road Navigation & Obstacle Avoidance\n" +
+            "• Live Lap & Position Tracking (P1 / P4)\n" +
+            "• Start/Finish Line with victory slow-motion\n\n" +
             "Press PLAY to race!", "START RACING!");
+    }
+
+    [MenuItem("RacingGame/Boost Track Lighting Brightness (Ujala Badhayein)")]
+    public static void RestoreTrackLightingMenu()
+    {
+        SetupTrackLighting();
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        EditorUtility.DisplayDialog("Ujala Boosted!",
+            "Kota Track ki lighting successfully boost ho gayi hai!\n\n" +
+            "• Main Sunlight Intensity: 1.85 (Bright Daylight)\n" +
+            "• Sky Fill Light: 0.75 (All shadow areas brightened)\n" +
+            "• Transparent soft shadows (no dark spots)\n" +
+            "• Skybox 17 + Trilight Ambient active", "OK");
+    }
+
+    [MenuItem("RacingGame/Spawn 3 AI Rivals Only")]
+    public static void SpawnAIRivalsMenu()
+    {
+        SpawnAICompetitors();
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        EditorUtility.DisplayDialog("AI Rivals Spawned",
+            "3 Distinct AI Rivals grid par spawn ho chuke hain!\n\n" +
+            "• Bugatti Chiron (Red Rival)\n" +
+            "• McLaren P1 (Blue Rival)\n" +
+            "• Chevy Camaro (Yellow Rival)\n\n" +
+            "Press PLAY to race!", "START RACING!");
+    }
+
+    [MenuItem("RacingGame/Reload Clean Saved Kota_Race Scene")]
+    public static void ReloadSavedSceneMenu()
+    {
+        EditorSceneManager.OpenScene("Assets/RacingGame/Scenes/Kota_Race.unity", OpenSceneMode.Single);
+        Debug.Log("Reloaded clean saved Kota_Race scene from disk.");
+        EditorUtility.DisplayDialog("Scene Reloaded", "Original clean Kota_Race scene disk se reload ho gaya hai!", "OK");
     }
 
     private static void SetupCheckpoints()
     {
-        // Start / Finish Line Trigger across Kota Track road at user spawn area
+        var player = GameObject.FindWithTag("Player");
+        Vector3 pPos = player != null ? player.transform.position : new Vector3(253.2f, -2.48f, 0f);
+        Quaternion pRot = player != null ? player.transform.rotation : Quaternion.Euler(0, 106.636f, 0);
+
         var oldFinish = GameObject.Find("FinishLineTrigger");
         if (oldFinish != null) Object.DestroyImmediate(oldFinish);
 
         GameObject finishTrigger = new GameObject("FinishLineTrigger");
-        finishTrigger.transform.position = new Vector3(253.2f, -2.48f, 15.0f); // Slightly ahead of spawn
+        finishTrigger.transform.position = pPos + pRot * Vector3.forward * 4.0f;
+        finishTrigger.transform.rotation = pRot;
         var bcFinish = finishTrigger.AddComponent<BoxCollider>();
         bcFinish.isTrigger = true;
-        bcFinish.size = new Vector3(30f, 10f, 4f); // Wide enough to span whole road width
-        var chkFinish = finishTrigger.AddComponent<RaceCheckpoint>();
+        bcFinish.size = new Vector3(30f, 10f, 4f);
+        finishTrigger.AddComponent<RaceCheckpoint>();
 
-        // Halfway Checkpoint across opposite side of Kota circuit
         var oldHalf = GameObject.Find("HalfwayCheckpointTrigger");
         if (oldHalf != null) Object.DestroyImmediate(oldHalf);
 
         GameObject halfTrigger = new GameObject("HalfwayCheckpointTrigger");
-        halfTrigger.transform.position = new Vector3(440f, -1.4f, -400f); // Opposite side of track
+        halfTrigger.transform.position = pPos + pRot * Vector3.forward * 350f;
+        halfTrigger.transform.rotation = pRot;
         var bcHalf = halfTrigger.AddComponent<BoxCollider>();
         bcHalf.isTrigger = true;
         bcHalf.size = new Vector3(45f, 12f, 8f);
         var chkHalf = halfTrigger.AddComponent<RaceCheckpoint>();
         var soHalf = new SerializedObject(chkHalf);
-        soHalf.FindProperty("type").enumValueIndex = 1; // HalfwayCheckpoint
+        soHalf.FindProperty("type").enumValueIndex = 1;
         soHalf.ApplyModifiedProperties();
     }
 
@@ -98,206 +142,203 @@ public static class RaceTrackSetup
         cdTxt.fontSize = 120;
         cdTxt.alignment = TextAlignmentOptions.Center;
         cdTxt.color = Color.yellow;
+        cdTxt.outlineWidth = 0.25f;
+        cdTxt.outlineColor = Color.black;
         so.FindProperty("countdownText").objectReferenceValue = cdTxt;
 
-        // B. Top Bar (Lap, Position, Timer)
-        GameObject topBar = new GameObject("TopRaceBar");
-        topBar.transform.SetParent(root.transform, false);
-        var tbRect = topBar.AddComponent<RectTransform>();
-        tbRect.anchorMin = new Vector2(0f, 1f);
-        tbRect.anchorMax = new Vector2(1f, 1f);
-        tbRect.pivot = new Vector2(0.5f, 1f);
-        tbRect.anchoredPosition = new Vector2(0, -20);
-        tbRect.sizeDelta = new Vector2(-60, 90);
+        // B. Top HUD Panel
+        GameObject hudPanel = new GameObject("RaceHUDPanel");
+        hudPanel.transform.SetParent(root.transform, false);
+        var hudRect = hudPanel.AddComponent<RectTransform>();
+        hudRect.anchorMin = new Vector2(0, 1);
+        hudRect.anchorMax = new Vector2(1, 1);
+        hudRect.pivot = new Vector2(0.5f, 1f);
+        hudRect.anchoredPosition = Vector2.zero;
+        hudRect.sizeDelta = new Vector2(0, 80);
 
-        // Position Badge (Left Top)
-        GameObject posGO = new GameObject("PositionText");
-        posGO.transform.SetParent(topBar.transform, false);
+        // Position Badge (Left)
+        GameObject posGO = new GameObject("PositionBadge");
+        posGO.transform.SetParent(hudPanel.transform, false);
         var posRect = posGO.AddComponent<RectTransform>();
-        posRect.anchorMin = new Vector2(0f, 0.5f);
-        posRect.anchorMax = new Vector2(0f, 0.5f);
-        posRect.pivot = new Vector2(0f, 0.5f);
-        posRect.anchoredPosition = new Vector2(30, 0);
-        posRect.sizeDelta = new Vector2(250, 70);
+        posRect.anchorMin = new Vector2(0, 0.5f);
+        posRect.anchorMax = new Vector2(0, 0.5f);
+        posRect.anchoredPosition = new Vector2(180, -10);
+        posRect.sizeDelta = new Vector2(250, 60);
 
         var posTxt = posGO.AddComponent<TextMeshProUGUI>();
         if (font != null) posTxt.font = font;
-        posTxt.fontSize = 54;
+        posTxt.fontSize = 42;
+        posTxt.alignment = TextAlignmentOptions.Left;
+        posTxt.color = new Color(1f, 0.85f, 0.1f);
         posTxt.text = "1ST / 4";
-        posTxt.color = new Color(1f, 0.85f, 0.2f);
         so.FindProperty("positionText").objectReferenceValue = posTxt;
 
-        // Lap Badge (Center Top)
-        GameObject lapGO = new GameObject("LapText");
-        lapGO.transform.SetParent(topBar.transform, false);
+        // Lap Badge (Center)
+        GameObject lapGO = new GameObject("LapBadge");
+        lapGO.transform.SetParent(hudPanel.transform, false);
         var lapRect = lapGO.AddComponent<RectTransform>();
         lapRect.anchorMin = new Vector2(0.5f, 0.5f);
         lapRect.anchorMax = new Vector2(0.5f, 0.5f);
-        lapRect.anchoredPosition = Vector2.zero;
-        lapRect.sizeDelta = new Vector2(300, 70);
+        lapRect.anchoredPosition = new Vector2(0, -10);
+        lapRect.sizeDelta = new Vector2(300, 60);
 
         var lapTxt = lapGO.AddComponent<TextMeshProUGUI>();
         if (font != null) lapTxt.font = font;
-        lapTxt.fontSize = 44;
+        lapTxt.fontSize = 38;
         lapTxt.alignment = TextAlignmentOptions.Center;
-        lapTxt.text = "LAP 1/3";
         lapTxt.color = Color.white;
+        lapTxt.text = "LAP  1/2";
         so.FindProperty("lapCounterText").objectReferenceValue = lapTxt;
 
-        // Timer Badge (Right Top)
-        GameObject timeGO = new GameObject("TimerText");
-        timeGO.transform.SetParent(topBar.transform, false);
-        var tmRect = timeGO.AddComponent<RectTransform>();
-        tmRect.anchorMin = new Vector2(1f, 0.5f);
-        tmRect.anchorMax = new Vector2(1f, 0.5f);
-        tmRect.pivot = new Vector2(1f, 0.5f);
-        tmRect.anchoredPosition = new Vector2(-30, 0);
-        tmRect.sizeDelta = new Vector2(250, 70);
+        // Timer Badge (Right)
+        GameObject timerGO = new GameObject("TimerBadge");
+        timerGO.transform.SetParent(hudPanel.transform, false);
+        var timerRect = timerGO.AddComponent<RectTransform>();
+        timerRect.anchorMin = new Vector2(1, 0.5f);
+        timerRect.anchorMax = new Vector2(1, 0.5f);
+        timerRect.anchoredPosition = new Vector2(-180, -10);
+        timerRect.sizeDelta = new Vector2(250, 60);
 
-        var tmTxt = timeGO.AddComponent<TextMeshProUGUI>();
-        if (font != null) tmTxt.font = font;
-        tmTxt.fontSize = 44;
-        tmTxt.alignment = TextAlignmentOptions.Right;
-        tmTxt.text = "00:00.00";
-        tmTxt.color = Color.white;
-        so.FindProperty("timerText").objectReferenceValue = tmTxt;
+        var timerTxt = timerGO.AddComponent<TextMeshProUGUI>();
+        if (font != null) timerTxt.font = font;
+        timerTxt.fontSize = 36;
+        timerTxt.alignment = TextAlignmentOptions.Right;
+        timerTxt.color = new Color(0.3f, 0.85f, 1f);
+        timerTxt.text = "00:00.00";
+        so.FindProperty("timerText").objectReferenceValue = timerTxt;
 
-        // C. Finish Victory Panel
-        GameObject finPanel = new GameObject("FinishPanel");
+        // C. Victory Finish Results Panel
+        GameObject finPanel = new GameObject("FinishResultsPanel");
         finPanel.transform.SetParent(root.transform, false);
-        var fpRect = finPanel.AddComponent<RectTransform>();
-        fpRect.anchorMin = Vector2.zero;
-        fpRect.anchorMax = Vector2.one;
-        fpRect.sizeDelta = Vector2.zero;
+        var finRect = finPanel.AddComponent<RectTransform>();
+        finRect.anchorMin = Vector2.zero;
+        finRect.anchorMax = Vector2.one;
+        finRect.sizeDelta = Vector2.zero;
 
-        var fpImg = finPanel.AddComponent<Image>();
-        fpImg.color = new Color(0f, 0f, 0f, 0.82f);
+        var finBg = finPanel.AddComponent<Image>();
+        finBg.color = new Color(0.04f, 0.04f, 0.08f, 0.90f);
         so.FindProperty("finishPanel").objectReferenceValue = finPanel;
 
-        // Finish Box
-        GameObject fBox = new GameObject("FinishBox");
-        fBox.transform.SetParent(finPanel.transform, false);
-        var fbRect = fBox.AddComponent<RectTransform>();
-        fbRect.anchorMin = new Vector2(0.5f, 0.5f);
-        fbRect.anchorMax = new Vector2(0.5f, 0.5f);
-        fbRect.sizeDelta = new Vector2(650, 520);
-        fbRect.anchoredPosition = Vector2.zero;
+        // Card Container
+        GameObject card = new GameObject("Card");
+        card.transform.SetParent(finPanel.transform, false);
+        var cardRect = card.AddComponent<RectTransform>();
+        cardRect.sizeDelta = new Vector2(620, 520);
+        var cardImg = card.AddComponent<Image>();
+        cardImg.color = new Color(0.10f, 0.12f, 0.16f, 0.98f);
 
-        var fbImg = fBox.AddComponent<Image>();
-        fbImg.color = new Color(0.12f, 0.13f, 0.16f, 0.96f);
-
-        // Finish Header
-        GameObject fTitle = new GameObject("FinishTitle");
-        fTitle.transform.SetParent(fBox.transform, false);
-        var ftRect = fTitle.AddComponent<RectTransform>();
+        // Finish Title
+        GameObject finTitle = new GameObject("FinishTitle");
+        finTitle.transform.SetParent(card.transform, false);
+        var ftRect = finTitle.AddComponent<RectTransform>();
         ftRect.anchoredPosition = new Vector2(0, 180);
         ftRect.sizeDelta = new Vector2(500, 70);
-        var ftTxt = fTitle.AddComponent<TextMeshProUGUI>();
+        var ftTxt = finTitle.AddComponent<TextMeshProUGUI>();
         if (font != null) ftTxt.font = font;
-        ftTxt.text = "RACE FINISHED!";
-        ftTxt.fontSize = 52;
+        ftTxt.fontSize = 48;
         ftTxt.alignment = TextAlignmentOptions.Center;
-        ftTxt.color = new Color(1f, 0.85f, 0.2f);
+        ftTxt.color = new Color(1f, 0.85f, 0.15f);
+        ftTxt.text = "VICTORY!";
+        so.FindProperty("finishTitleText").objectReferenceValue = ftTxt;
 
-        // Position Result
-        GameObject fPos = new GameObject("FinishPos");
-        fPos.transform.SetParent(fBox.transform, false);
-        var fpPosRect = fPos.AddComponent<RectTransform>();
-        fpPosRect.anchoredPosition = new Vector2(0, 95);
-        fpPosRect.sizeDelta = new Vector2(500, 60);
-        var fpPosTxt = fPos.AddComponent<TextMeshProUGUI>();
-        if (font != null) fpPosTxt.font = font;
-        fpPosTxt.text = "1ST PLACE!";
-        fpPosTxt.fontSize = 46;
-        fpPosTxt.alignment = TextAlignmentOptions.Center;
-        fpPosTxt.color = Color.green;
-        so.FindProperty("finishPositionText").objectReferenceValue = fpPosTxt;
-
-        // Total Time
-        GameObject fTot = new GameObject("TotalTime");
-        fTot.transform.SetParent(fBox.transform, false);
-        var fTotRect = fTot.AddComponent<RectTransform>();
-        fTotRect.anchoredPosition = new Vector2(0, 30);
-        fTotRect.sizeDelta = new Vector2(500, 45);
-        var fTotTxt = fTot.AddComponent<TextMeshProUGUI>();
-        if (font != null) fTotTxt.font = font;
-        fTotTxt.text = "TOTAL TIME: 02:45.32";
-        fTotTxt.fontSize = 28;
-        fTotTxt.alignment = TextAlignmentOptions.Center;
-        fTotTxt.color = Color.white;
-        so.FindProperty("totalTimeText").objectReferenceValue = fTotTxt;
+        // Final Time
+        GameObject fTime = new GameObject("FinalTime");
+        fTime.transform.SetParent(card.transform, false);
+        var fTimeRect = fTime.AddComponent<RectTransform>();
+        fTimeRect.anchoredPosition = new Vector2(0, 90);
+        fTimeRect.sizeDelta = new Vector2(500, 50);
+        var fTimeTxt = fTime.AddComponent<TextMeshProUGUI>();
+        fTimeTxt.fontSize = 28;
+        fTimeTxt.alignment = TextAlignmentOptions.Center;
+        fTimeTxt.color = Color.white;
+        fTimeTxt.text = "TOTAL TIME: 01:24.58";
+        so.FindProperty("finalTimeText").objectReferenceValue = fTimeTxt;
 
         // Best Lap
-        GameObject fBest = new GameObject("BestLap");
-        fBest.transform.SetParent(fBox.transform, false);
-        var fBestRect = fBest.AddComponent<RectTransform>();
-        fBestRect.anchoredPosition = new Vector2(0, -15);
-        fBestRect.sizeDelta = new Vector2(500, 45);
-        var fBestTxt = fBest.AddComponent<TextMeshProUGUI>();
-        if (font != null) fBestTxt.font = font;
-        fBestTxt.text = "BEST LAP: 00:52.18";
-        fBestTxt.fontSize = 26;
-        fBestTxt.alignment = TextAlignmentOptions.Center;
-        fBestTxt.color = new Color(0.3f, 0.8f, 1f);
-        so.FindProperty("bestLapText").objectReferenceValue = fBestTxt;
+        GameObject bLap = new GameObject("BestLap");
+        bLap.transform.SetParent(card.transform, false);
+        var bLapRect = bLap.AddComponent<RectTransform>();
+        bLapRect.anchoredPosition = new Vector2(0, 40);
+        bLapRect.sizeDelta = new Vector2(500, 50);
+        var bLapTxt = bLap.AddComponent<TextMeshProUGUI>();
+        bLapTxt.fontSize = 24;
+        bLapTxt.alignment = TextAlignmentOptions.Center;
+        bLapTxt.color = new Color(0.3f, 0.85f, 1f);
+        bLapTxt.text = "BEST LAP: 00:41.20";
+        so.FindProperty("bestLapText").objectReferenceValue = bLapTxt;
 
-        // Buttons Helper
-        Button CreateFinBtn(string name, string txt, float y, Color col)
-        {
-            GameObject b = new GameObject(name);
-            b.transform.SetParent(fBox.transform, false);
-            var r = b.AddComponent<RectTransform>();
-            r.anchoredPosition = new Vector2(0, y);
-            r.sizeDelta = new Vector2(380, 58);
-            var img = b.AddComponent<Image>();
-            img.color = col;
-            var btn = b.AddComponent<Button>();
+        // Restart Button
+        GameObject rBtn = new GameObject("RestartButton");
+        rBtn.transform.SetParent(card.transform, false);
+        var rRect = rBtn.AddComponent<RectTransform>();
+        rRect.anchoredPosition = new Vector2(0, -60);
+        rRect.sizeDelta = new Vector2(340, 55);
+        var rImg = rBtn.AddComponent<Image>();
+        rImg.color = new Color(0.15f, 0.55f, 0.95f);
+        var rButton = rBtn.AddComponent<Button>();
+        so.FindProperty("restartRaceButton").objectReferenceValue = rButton;
 
-            GameObject lbl = new GameObject("Label");
-            lbl.transform.SetParent(b.transform, false);
-            var lr = lbl.AddComponent<RectTransform>();
-            lr.anchorMin = Vector2.zero;
-            lr.anchorMax = Vector2.one;
-            lr.sizeDelta = Vector2.zero;
-            var lTxt = lbl.AddComponent<TextMeshProUGUI>();
-            if (font != null) lTxt.font = font;
-            lTxt.text = txt;
-            lTxt.fontSize = 24;
-            lTxt.alignment = TextAlignmentOptions.Center;
-            lTxt.color = Color.white;
-            return btn;
-        }
+        GameObject rTxtGO = new GameObject("Text");
+        rTxtGO.transform.SetParent(rBtn.transform, false);
+        var rTxtRect = rTxtGO.AddComponent<RectTransform>();
+        rTxtRect.sizeDelta = rRect.sizeDelta;
+        var rTxt = rTxtGO.AddComponent<TextMeshProUGUI>();
+        rTxt.fontSize = 24;
+        rTxt.alignment = TextAlignmentOptions.Center;
+        rTxt.color = Color.white;
+        rTxt.text = "RETRY RACE";
 
-        var rstFinBtn = CreateFinBtn("RestartBtn", "RACE AGAIN", -100, new Color(0.2f, 0.7f, 0.3f));
-        var menuFinBtn = CreateFinBtn("MainMenuBtn", "MAIN MENU", -175, new Color(0.35f, 0.35f, 0.4f));
+        // Exit to Menu Button
+        GameObject mBtn = new GameObject("ExitMenuButton");
+        mBtn.transform.SetParent(card.transform, false);
+        var mRect = mBtn.AddComponent<RectTransform>();
+        mRect.anchoredPosition = new Vector2(0, -135);
+        mRect.sizeDelta = new Vector2(340, 55);
+        var mImg = mBtn.AddComponent<Image>();
+        mImg.color = new Color(0.25f, 0.28f, 0.35f);
+        var mButton = mBtn.AddComponent<Button>();
+        so.FindProperty("exitToMenuButton").objectReferenceValue = mButton;
 
-        so.FindProperty("restartRaceButton").objectReferenceValue = rstFinBtn;
-        so.FindProperty("exitToMenuButton").objectReferenceValue = menuFinBtn;
+        GameObject mTxtGO = new GameObject("Text");
+        mTxtGO.transform.SetParent(mBtn.transform, false);
+        var mTxtRect = mTxtGO.AddComponent<RectTransform>();
+        mTxtRect.sizeDelta = mRect.sizeDelta;
+        var mTxt = mTxtGO.AddComponent<TextMeshProUGUI>();
+        mTxt.fontSize = 24;
+        mTxt.alignment = TextAlignmentOptions.Center;
+        mTxt.color = Color.white;
+        mTxt.text = "MAIN MENU";
 
         finPanel.SetActive(false);
-
         so.ApplyModifiedProperties();
     }
 
     private static void SpawnAICompetitors()
     {
         // Remove previous AI cars
-        foreach (var oldAI in GameObject.FindObjectsByType<AICarController>(FindObjectsSortMode.None))
+        foreach (var oldAI in Object.FindObjectsByType<AICarController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            Object.DestroyImmediate(oldAI.gameObject);
+            if (oldAI != null) Object.DestroyImmediate(oldAI.gameObject);
+        }
+        foreach (var go in Object.FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (go != null && go.name.StartsWith("AICar_Rival_"))
+            {
+                Object.DestroyImmediate(go);
+            }
         }
 
-        // Load Car Prefab for AI (Acura)
-        string prefabPath = "Assets/ACC_Multiplayer/Prefabs/Cars/Resources/Acura.prefab";
-        var carPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-        if (carPrefab == null) carPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Cars/Prefabs/Acura.prefab");
-        if (carPrefab == null) return;
+        var player = GameObject.FindWithTag("Player");
+        Vector3 pPos = player != null ? player.transform.position : new Vector3(253.2f, -2.48f, 0f);
+        Quaternion pRot = player != null ? player.transform.rotation : Quaternion.Euler(0, 106.636f, 0);
 
-        // Starting grid offsets behind / beside player: (X: 253.2, Y: -2.48, Z: 0)
-        Vector3[] gridOffsets = {
-            new Vector3(4.5f, 0f, -8f),   // Rival 1: P2
-            new Vector3(-4.5f, 0f, -16f), // Rival 2: P3
-            new Vector3(4.5f, 0f, -24f)   // Rival 3: P4
+        // 3 Distinct AI Rivals
+        string[] rivalModelNames = { "Bugatti", "Mclaren", "Camero" };
+
+        Vector3[] localGridPositions = {
+            new Vector3( 3.8f, 0f,  6.0f), // Rival 1: ahead on right
+            new Vector3(-3.8f, 0f, 13.0f), // Rival 2: further ahead on left
+            new Vector3( 3.8f, 0f, 20.0f)  // Rival 3: further ahead on right
         };
 
         Color[] rivalColors = {
@@ -306,18 +347,42 @@ public static class RaceTrackSetup
             new Color(0.95f, 0.8f, 0.1f)    // Yellow Rival
         };
 
-        for (int i = 0; i < gridOffsets.Length; i++)
+        // Load Wheels.FBX mesh asset
+        string wheelsFbxPath = "Assets/ACC_Multiplayer/FBX/Cars/Wheels.FBX";
+        Object[] wheelSubAssets = AssetDatabase.LoadAllAssetsAtPath(wheelsFbxPath);
+        Mesh wheelMesh = null;
+        if (wheelSubAssets != null)
         {
-            Vector3 spawnPos = new Vector3(253.2f, -2.48f, 0f) + gridOffsets[i];
+            foreach (var sub in wheelSubAssets)
+            {
+                if (sub is Mesh m && (m.name.Contains("Wheel") || m.name == "Wheel4" || m.name == "Wheel1"))
+                {
+                    wheelMesh = m;
+                    break;
+                }
+            }
+        }
+
+        for (int i = 0; i < rivalModelNames.Length; i++)
+        {
+            string carName = rivalModelNames[i];
+            string prefabPath = "Assets/ACC_Multiplayer/Prefabs/Cars/Resources/" + carName + ".prefab";
+            var carPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (carPrefab == null) carPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Cars/Prefabs/" + carName + ".prefab");
+            if (carPrefab == null) carPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Cars/Prefabs/Acura.prefab");
+            if (carPrefab == null) continue;
+
+            Vector3 spawnPos = pPos + pRot * localGridPositions[i];
             GameObject aiObj = (GameObject)PrefabUtility.InstantiatePrefab(carPrefab);
-            aiObj.name = "AICar_Rival_" + (i + 1);
-            aiObj.tag = "Untagged"; // Not player
+            aiObj.name = "AICar_Rival_" + (i + 1) + "_" + carName;
+            aiObj.tag = "Untagged";
             PrefabUtility.UnpackPrefabInstance(aiObj, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
 
             aiObj.transform.position = spawnPos;
-            aiObj.transform.rotation = Quaternion.identity;
+            aiObj.transform.rotation = pRot; // Face EXACTLY down the road!
+            aiObj.SetActive(true);
 
-            // Rigidbody
+            // 1. Rigidbody
             var rb = aiObj.GetComponent<Rigidbody>();
             if (rb == null) rb = aiObj.AddComponent<Rigidbody>();
             rb.mass = 1550f;
@@ -325,29 +390,296 @@ public static class RaceTrackSetup
             rb.angularDamping = 2.0f;
             rb.centerOfMass = new Vector3(0f, -0.45f, 0f);
 
-            // CarController
+            // 2. Setup Wheels & Colliders
+            WheelCollider wcFL = null, wcFR = null, wcRL = null, wcRR = null;
+            Transform viewFL = null, viewFR = null, viewRL = null, viewRR = null;
+            Transform comTrans = null;
+
+            foreach (var t in aiObj.GetComponentsInChildren<Transform>(true))
+            {
+                string n = t.name.ToLower();
+                if (n == "wheelcolliderfl") wcFL = t.GetComponent<WheelCollider>();
+                if (n == "wheelcolliderfr") wcFR = t.GetComponent<WheelCollider>();
+                if (n == "wheelcolliderrl") wcRL = t.GetComponent<WheelCollider>();
+                if (n == "wheelcolliderrr") wcRR = t.GetComponent<WheelCollider>();
+
+                if (n == "viewfl") viewFL = t;
+                if (n == "viewfr") viewFR = t;
+                if (n == "viewrl") viewRL = t;
+                if (n == "viewrr") viewRR = t;
+
+                if (n == "com") comTrans = t;
+            }
+
+            float trackHalfWidth = 0.935f;
+            float frontZ = 1.363f;
+            float rearZ = -1.299f;
+            float wheelY = 0.38f;
+
+            if (wcFL != null) wcFL.transform.localPosition = new Vector3(-trackHalfWidth, wheelY, frontZ);
+            if (wcFR != null) wcFR.transform.localPosition = new Vector3( trackHalfWidth, wheelY, frontZ);
+            if (wcRL != null) wcRL.transform.localPosition = new Vector3(-trackHalfWidth, wheelY, rearZ);
+            if (wcRR != null) wcRR.transform.localPosition = new Vector3( trackHalfWidth, wheelY, rearZ);
+
+            Transform[] views = new Transform[] { viewFL, viewFR, viewRL, viewRR };
+            bool[] isRightSide = new bool[] { false, true, false, true };
+
+            for (int w = 0; w < views.Length; w++)
+            {
+                var v = views[w];
+                if (v == null) continue;
+                v.gameObject.SetActive(true);
+
+                var mf = v.GetComponentInChildren<MeshFilter>(true);
+                var mr = v.GetComponentInChildren<MeshRenderer>(true);
+
+                if (mf == null && wheelMesh != null)
+                {
+                    var wheelObj = new GameObject("WheelMesh");
+                    wheelObj.transform.SetParent(v, false);
+                    mf = wheelObj.AddComponent<MeshFilter>();
+                    mr = wheelObj.AddComponent<MeshRenderer>();
+                }
+                if (mf != null && (mf.sharedMesh == null) && wheelMesh != null)
+                {
+                    mf.sharedMesh = wheelMesh;
+                }
+                if (mf != null)
+                {
+                    mf.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
+                    if (isRightSide[w])
+                    {
+                        mf.transform.localPosition = new Vector3(-0.2f, 0f, 0f);
+                        mf.transform.localRotation = Quaternion.identity;
+                    }
+                    else
+                    {
+                        mf.transform.localPosition = new Vector3(0.2f, 0f, 0f);
+                        mf.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                    }
+                }
+                if (mr != null)
+                {
+                    mr.gameObject.SetActive(true);
+                    mr.enabled = true;
+                }
+            }
+
+            WheelFrictionCurve fwdCurve = new WheelFrictionCurve
+            {
+                extremumSlip = 0.3f, extremumValue = 1.6f,
+                asymptoteSlip = 0.8f, asymptoteValue = 1.2f,
+                stiffness = 1.0f
+            };
+            WheelFrictionCurve sideCurve = new WheelFrictionCurve
+            {
+                extremumSlip = 0.25f, extremumValue = 2.0f,
+                asymptoteSlip = 0.6f, asymptoteValue = 1.5f,
+                stiffness = 1.0f
+            };
+            JointSpring susp = new JointSpring { spring = 42000f, damper = 4500f, targetPosition = 0.5f };
+
+            WheelCollider[] allWcs = new WheelCollider[] { wcFL, wcFR, wcRL, wcRR };
+            foreach (var wc in allWcs)
+            {
+                if (wc == null) continue;
+                wc.mass = 80f;
+                wc.radius = 0.35f;
+                wc.suspensionDistance = 0.16f;
+                wc.suspensionSpring = susp;
+                wc.forwardFriction = fwdCurve;
+                wc.sidewaysFriction = sideCurve;
+                wc.wheelDampingRate = 0.25f;
+            }
+
+            // 3. Configure CarController
             var carCtrl = aiObj.GetComponent<CarController>();
             if (carCtrl == null) carCtrl = aiObj.AddComponent<CarController>();
 
-            // Remove UserControl (player keyboard) and add AICarController
+            var so = new SerializedObject(carCtrl);
+            void Assign(string prop, WheelCollider wc, Transform view)
+            {
+                var p = so.FindProperty(prop);
+                if (p != null)
+                {
+                    p.FindPropertyRelative("WheelCollider").objectReferenceValue = wc;
+                    p.FindPropertyRelative("WheelView").objectReferenceValue = view;
+                    p.FindPropertyRelative("SlipForSkid").floatValue = 0.3f;
+                }
+            }
+
+            Assign("FrontLeftWheel", wcFL, viewFL);
+            Assign("FrontRightWheel", wcFR, viewFR);
+            Assign("RearLeftWheel", wcRL, viewRL);
+            Assign("RearRightWheel", wcRR, viewRR);
+
+            if (comTrans != null)
+            {
+                var comProp = so.FindProperty("COM");
+                if (comProp != null) comProp.objectReferenceValue = comTrans;
+            }
+
+            var cfg = so.FindProperty("CarConfig");
+            if (cfg != null)
+            {
+                cfg.FindPropertyRelative("MaxSteerAngle").floatValue = 34f;
+                cfg.FindPropertyRelative("MaxMotorTorque").floatValue = 750f;
+                cfg.FindPropertyRelative("MaxBrakeTorque").floatValue = 2500f;
+                cfg.FindPropertyRelative("AutomaticGearBox").boolValue = true;
+                cfg.FindPropertyRelative("DriveType").enumValueIndex = 2;
+                cfg.FindPropertyRelative("MaxRPM").floatValue = 7000f;
+                cfg.FindPropertyRelative("MinRPM").floatValue = 700f;
+                cfg.FindPropertyRelative("CutOffRPM").floatValue = 6600f;
+                cfg.FindPropertyRelative("CutOffOffsetRPM").floatValue = 500f;
+                cfg.FindPropertyRelative("CutOffTime").floatValue = 0.09f;
+                cfg.FindPropertyRelative("RpmToNextGear").floatValue = 6500f;
+                cfg.FindPropertyRelative("RpmToPrevGear").floatValue = 3500f;
+                cfg.FindPropertyRelative("MaxForwardSlipToBlockChangeGear").floatValue = 0.25f;
+                cfg.FindPropertyRelative("RpmEngineToRpmWheelsLerpSpeed").floatValue = 13f;
+                cfg.FindPropertyRelative("MainRatio").floatValue = 3.56f;
+                cfg.FindPropertyRelative("ReversGearRatio").floatValue = 4.0f;
+
+                var gearsArr = cfg.FindPropertyRelative("GearsRatio");
+                gearsArr.arraySize = 5;
+                float[] grs = { 3.83f, 2.36f, 1.67f, 1.312f, 1.0f };
+                for (int k = 0; k < 5; k++)
+                    gearsArr.GetArrayElementAtIndex(k).floatValue = grs[k];
+
+                var curve = new AnimationCurve();
+                curve.AddKey(0f, 0.30f);
+                curve.AddKey(3.57f, 0.88f);
+                curve.AddKey(6.4f, 1.0f);
+                curve.AddKey(8.0f, 0.20f);
+                cfg.FindPropertyRelative("MotorTorqueFromRpmCurve").animationCurveValue = curve;
+            }
+
+            var drift = so.FindProperty("DriftConfig");
+            if (drift != null)
+            {
+                drift.FindPropertyRelative("EnableSteerAngleMultiplier").boolValue = false;
+                drift.FindPropertyRelative("SteerAngleChangeSpeed").floatValue = 180f;
+                drift.FindPropertyRelative("MinSpeedForSteerHelp").floatValue = 20f;
+                drift.FindPropertyRelative("HelpSteerPower").floatValue = 0.8f;
+                drift.FindPropertyRelative("OppositeAngularVelocityHelpPower").floatValue = 0.2f;
+                drift.FindPropertyRelative("PositiveAngularVelocityHelpPower").floatValue = -0.1f;
+                drift.FindPropertyRelative("MaxAngularVelocityHelpAngle").floatValue = 90f;
+                drift.FindPropertyRelative("AngularVelocityInMaxAngle").floatValue = 0.5f;
+                drift.FindPropertyRelative("AngularVelocityInMinAngle").floatValue = 2.0f;
+                drift.FindPropertyRelative("HandBrakeForwardStiffness").floatValue = 0.5f;
+                drift.FindPropertyRelative("HandBrakeSidewaysStiffness").floatValue = 0.5f;
+            }
+            so.ApplyModifiedProperties();
+
+            // 4. Remove UserControl
             var userCtrl = aiObj.GetComponent<UserControl>();
             if (userCtrl != null) Object.DestroyImmediate(userCtrl);
 
-            var aiCtrl = aiObj.AddComponent<AICarController>();
-
-            // Colorize Rival Body so each competitor looks distinct
-            foreach (var r in aiObj.GetComponentsInChildren<Renderer>())
+            // Clean unwanted scripts
+            foreach (var mb in aiObj.GetComponents<MonoBehaviour>())
             {
-                foreach (var m in r.materials)
+                if (mb != null && mb != carCtrl && !mb.GetType().Name.Contains("Wheel"))
                 {
-                    if (m.name.ToLower().Contains("body") || m.name.ToLower().Contains("car"))
+                    string sName = mb.GetType().Name;
+                    if (sName.Contains("Photon") || sName.Contains("Multiplayer") || sName.Contains("Positioning"))
                     {
-                        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", rivalColors[i]);
-                        else if (m.HasProperty("_Color")) m.SetColor("_Color", rivalColors[i]);
+                        Object.DestroyImmediate(mb);
                     }
                 }
             }
+
+            // 5. Add AICarController
+            var aiCtrl = aiObj.AddComponent<AICarController>();
+            aiCtrl.topSpeedKPH = 150f + (i * 10f); // Bugatti: 150 km/h, McLaren: 160 km/h, Camaro: 170 km/h
+            aiCtrl.cornerSpeedKPH = 90f;
+            aiCtrl.accelerationForce = 22f;
+            aiCtrl.rivalColor = rivalColors[i];
         }
+    }
+
+    public static void SetupTrackLighting()
+    {
+        // 1. Remove extra probes and duplicate directional lights (keep at most 1 Directional Light)
+        var oldProbe = GameObject.Find("Global_ReflectionProbe");
+        if (oldProbe != null) Object.DestroyImmediate(oldProbe);
+
+        Light dirLight = null;
+        var allLights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var l in allLights)
+        {
+            if (l != null && l.type == LightType.Directional)
+            {
+                if (dirLight == null) dirLight = l;
+                else Object.DestroyImmediate(l.gameObject);
+            }
+        }
+
+        if (dirLight == null)
+        {
+            GameObject lightGo = new GameObject("Directional Light");
+            dirLight = lightGo.AddComponent<Light>();
+        }
+
+        dirLight.gameObject.name = "Directional Light";
+        dirLight.type = LightType.Directional;
+        dirLight.intensity = 1.85f; // Boosted brightness for crisp daylight
+        dirLight.color = new Color(1f, 0.98f, 0.93f);
+        dirLight.shadows = LightShadows.Soft;
+        dirLight.shadowStrength = 0.50f; // Soft transparent shadows (no harsh dark spots)
+        dirLight.shadowBias = 0.05f;
+        dirLight.shadowNormalBias = 0.4f;
+        dirLight.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+        // 2. CRITICAL FOR URP: Configure UniversalAdditionalLightData so URP lights objects
+        var urpData = dirLight.GetComponent<UniversalAdditionalLightData>();
+        if (urpData == null) urpData = dirLight.gameObject.AddComponent<UniversalAdditionalLightData>();
+        urpData.renderingLayers = 1;
+        urpData.shadowRenderingLayers = 1;
+        urpData.usePipelineSettings = true;
+
+        // 3. Add Sky Fill Light for illuminated shadows and road visibility
+        GameObject fillGo = new GameObject("Directional Light - Fill");
+        var fillLight = fillGo.AddComponent<Light>();
+        fillLight.type = LightType.Directional;
+        fillLight.intensity = 0.75f;
+        fillLight.color = new Color(0.92f, 0.96f, 1.0f);
+        fillLight.shadows = LightShadows.None;
+        fillLight.transform.rotation = Quaternion.Euler(15f, 150f, 0f);
+
+        var urpFill = fillLight.GetComponent<UniversalAdditionalLightData>();
+        if (urpFill == null) urpFill = fillLight.gameObject.AddComponent<UniversalAdditionalLightData>();
+        urpFill.renderingLayers = 1;
+        urpFill.usePipelineSettings = true;
+
+        // 4. Set Original Skybox 17 and Bright Ambient Settings
+        Material skyMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Assets MOOD WARE/_MW Skybox/MAT/Skybox 17.mat");
+        if (skyMat != null)
+        {
+            RenderSettings.skybox = skyMat;
+        }
+
+        RenderSettings.sun = dirLight;
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = new Color(0.95f, 1.0f, 1.10f);     // Bright daylight sky
+        RenderSettings.ambientEquatorColor = new Color(0.78f, 0.82f, 0.88f); // Horizon daylight
+        RenderSettings.ambientGroundColor = new Color(0.58f, 0.60f, 0.64f);  // Asphalt ground bounce
+        RenderSettings.ambientIntensity = 1.35f;
+        RenderSettings.reflectionIntensity = 1.0f;
+
+        // 5. Update Cameras: Ensure UniversalAdditionalCameraData is active and clearing Skybox
+        foreach (var cam in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (cam != null)
+            {
+                cam.clearFlags = CameraClearFlags.Skybox;
+                cam.nearClipPlane = 0.3f;
+                var camData = cam.GetComponent<UniversalAdditionalCameraData>();
+                if (camData == null) camData = cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
+            }
+        }
+
+        // 6. Refresh GI Environment
+        DynamicGI.UpdateEnvironment();
+        Debug.Log("Kota Track lighting boosted: Main Sun 1.85, Fill Light 0.75, Trilight Ambient active.");
     }
 }
 #endif

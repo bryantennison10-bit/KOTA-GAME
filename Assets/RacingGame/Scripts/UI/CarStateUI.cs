@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -66,7 +66,7 @@ public class CarStateUI : MonoBehaviour
             }
             if (targetCar == null)
             {
-                targetCar = Object.FindFirstObjectByType<CarController>();
+                targetCar = Object.FindAnyObjectByType<CarController>();
             }
         }
     }

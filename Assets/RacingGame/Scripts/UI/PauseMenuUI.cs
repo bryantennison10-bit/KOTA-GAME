@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -135,7 +135,7 @@ public class PauseMenuUI : MonoBehaviour
         AudioListener.pause = false;
 
         // Reset car if present in scene
-        var car = Object.FindFirstObjectByType<CarController>();
+        var car = Object.FindAnyObjectByType<CarController>();
         if (car != null)
         {
             car.ResetPosition();

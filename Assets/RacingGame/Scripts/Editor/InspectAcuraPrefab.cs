@@ -21,19 +21,24 @@ public static class InspectAcuraPrefab
             return;
         }
 
-        // 1. Remove old car in scene
-        var oldCar = GameObject.Find("PlayerCar");
-        if (oldCar != null) Object.DestroyImmediate(oldCar);
-
         // 2. Instantiate real Acura from prefab
+        // Default to exact Kota track road coordinates provided by user
+        Vector3 spawnPos = new Vector3(253.2f, -2.48f, 0f);
+        Quaternion spawnRot = Quaternion.Euler(0f, 106.636f, 0f);
+
+        var oldCar = GameObject.Find("PlayerCar");
+        if (oldCar != null)
+        {
+            spawnPos = oldCar.transform.position;
+            spawnRot = oldCar.transform.rotation;
+            Object.DestroyImmediate(oldCar);
+        }
+
         GameObject car = (GameObject)PrefabUtility.InstantiatePrefab(acuraAsset);
         car.name = "PlayerCar";
         car.tag = "Player";
         PrefabUtility.UnpackPrefabInstance(car, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
 
-        // Exact Kota track road coordinates provided by user
-        Vector3 spawnPos = new Vector3(253.2f, -2.48f, 0f);
-        Quaternion spawnRot = Quaternion.identity;
         car.transform.position = spawnPos;
         car.transform.rotation = spawnRot;
 

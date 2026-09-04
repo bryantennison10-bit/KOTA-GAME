@@ -75,7 +75,7 @@ public class WaypointCircuit : MonoBehaviour
 			{
 				++point;
 			}
-		} catch (Exception ex) {
+		} catch (Exception) {
 			Debug.LogError (dist);
 		}
 

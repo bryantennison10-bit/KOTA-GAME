@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,6 +36,33 @@ public class MainShowroomMenuUI : MonoBehaviour
     [SerializeField] private Transform carShowroomSpot;
     [SerializeField] private Button[] colorButtons;
 
+    [Header("Car Catalog")]
+    private readonly string[] carNames = {
+        "Acura", "Bugatti", "Koenigsegg", "Mclaren", "Porsche",
+        "BMW I8", "Camero", "Nissan 370Z", "Aspark", "Jaguar",
+        "Infinity", "Falcon", "Thar", "Fortuner", "Range Rover", "baleno"
+    };
+
+    private readonly string[] carDisplayNames = {
+        "ACURA NSX", "BUGATTI CHIRON", "KOENIGSEGG AGERA", "MCLAREN P1", "PORSCHE 911 GT3",
+        "BMW I8 HYBRID", "CHEVROLET CAMARO", "NISSAN 370Z NISMO", "ASPARK OWL EV", "JAGUAR F-TYPE",
+        "INFINITI Q60", "FALCON V8 SUPERCAR", "MAHINDRA THAR 4X4", "TOYOTA FORTUNER", "RANGE ROVER SPORT", "MARUTI BALENO RS"
+    };
+
+    private readonly string[] carTopSpeeds = {
+        "307 KM/H", "420 KM/H", "445 KM/H", "350 KM/H", "318 KM/H",
+        "250 KM/H", "290 KM/H", "260 KM/H", "400 KM/H", "300 KM/H",
+        "250 KM/H", "295 KM/H", "175 KM/H", "190 KM/H", "230 KM/H", "180 KM/H"
+    };
+
+    private readonly string[] carHPs = {
+        "573 HP", "1500 HP", "1360 HP", "903 HP", "502 HP",
+        "369 HP", "455 HP", "350 HP", "1984 HP", "575 HP",
+        "400 HP", "650 HP", "150 HP", "201 HP", "518 HP", "102 HP"
+    };
+
+    private int currentCarIdx = 0;
+
     [Header("Track Select UI")]
     [SerializeField] private Button nextTrackBtn;
     [SerializeField] private Button prevTrackBtn;
@@ -71,7 +98,7 @@ public class MainShowroomMenuUI : MonoBehaviour
     {
         ShowHomePanel();
         UpdateTrackDisplay();
-        SpawnShowroomCar("Acura");
+        SpawnShowroomCarByIndex(0);
     }
 
     private void Update()
@@ -153,25 +180,24 @@ public class MainShowroomMenuUI : MonoBehaviour
     private void NextCar()
     {
         PlaySound();
-        // Toggle between Acura and Thar (expandable to all garage models)
-        string next = GameDataManager.Instance.SelectedCarName == "Acura" ? "Thar" : "Acura";
-        SpawnShowroomCar(next);
+        currentCarIdx = (currentCarIdx + 1) % carNames.Length;
+        SpawnShowroomCarByIndex(currentCarIdx);
     }
 
     private void PrevCar()
     {
         PlaySound();
-        string prev = GameDataManager.Instance.SelectedCarName == "Thar" ? "Acura" : "Thar";
-        SpawnShowroomCar(prev);
+        currentCarIdx = (currentCarIdx - 1 + carNames.Length) % carNames.Length;
+        SpawnShowroomCarByIndex(currentCarIdx);
     }
 
-    private void SpawnShowroomCar(string carName)
+    private void SpawnShowroomCarByIndex(int idx)
     {
+        string carName = carNames[idx];
         GameDataManager.Instance.SelectedCarName = carName;
 
-        if (carNameText != null) carNameText.text = carName.ToUpper();
-        if (topSpeedText != null) topSpeedText.text = carName == "Acura" ? "295 KM/H" : "185 KM/H";
-        if (horsepowerText != null) horsepowerText.text = carName == "Acura" ? "573 HP" : "310 HP";
+        if (carNameText != null) carNameText.text = carDisplayNames[idx];
+        if (topSpeedText != null) topSpeedText.text = "TOP SPEED: " + carTopSpeeds[idx] + "  •  POWER: " + carHPs[idx];
 
         if (currentCarInstance != null) Destroy(currentCarInstance);
 
@@ -182,6 +208,7 @@ public class MainShowroomMenuUI : MonoBehaviour
         {
             prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
             if (prefab == null) prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Cars/Prefabs/" + carName + ".prefab");
+            if (prefab == null) prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Cars/" + carName + "/" + carName + ".prefab");
         }
 #endif
         if (prefab != null && carShowroomSpot != null)
@@ -189,10 +216,12 @@ public class MainShowroomMenuUI : MonoBehaviour
             currentCarInstance = Instantiate(prefab, carShowroomSpot.position, carShowroomSpot.rotation, carShowroomSpot);
             currentCarInstance.name = "ShowroomCar_" + carName;
 
-            // Disable physics components for showroom display
+            // Disable physics & scripts for showroom turntable display
             var rb = currentCarInstance.GetComponent<Rigidbody>();
             if (rb != null) rb.isKinematic = true;
             foreach (var col in currentCarInstance.GetComponentsInChildren<Collider>()) col.enabled = false;
+            foreach (var uc in currentCarInstance.GetComponentsInChildren<UserControl>()) uc.enabled = false;
+            foreach (var cc in currentCarInstance.GetComponentsInChildren<CarController>()) cc.enabled = false;
         }
     }
 

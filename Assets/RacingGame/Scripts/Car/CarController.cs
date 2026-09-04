@@ -108,11 +108,46 @@ public class CarController : MonoBehaviour
         if (COM != null)
             rb.centerOfMass = COM.localPosition;
 
+        // Auto-detect wheels if not explicitly configured in Inspector
+        if (FrontLeftWheel.WheelCollider == null || FrontRightWheel.WheelCollider == null ||
+            RearLeftWheel.WheelCollider == null || RearRightWheel.WheelCollider == null)
+        {
+            var wcs = GetComponentsInChildren<WheelCollider>();
+            if (wcs.Length >= 4)
+            {
+                WheelCollider fl = null, fr = null, rl = null, rr = null;
+                foreach (var wc in wcs)
+                {
+                    string n = wc.name.ToLower();
+                    if (n.Contains("fl") || (n.Contains("front") && n.Contains("left"))) fl = wc;
+                    else if (n.Contains("fr") || (n.Contains("front") && n.Contains("right"))) fr = wc;
+                    else if (n.Contains("rl") || (n.Contains("rear") && n.Contains("left")) || (n.Contains("back") && n.Contains("left"))) rl = wc;
+                    else if (n.Contains("rr") || (n.Contains("rear") && n.Contains("right")) || (n.Contains("back") && n.Contains("right"))) rr = wc;
+                }
+                if (fl == null || fr == null || rl == null || rr == null)
+                {
+                    var sorted = new List<WheelCollider>(wcs);
+                    sorted.Sort((a, b) => b.transform.position.z.CompareTo(a.transform.position.z));
+                    if (sorted[0].transform.position.x < sorted[1].transform.position.x) { fl = sorted[0]; fr = sorted[1]; }
+                    else { fl = sorted[1]; fr = sorted[0]; }
+                    if (sorted[2].transform.position.x < sorted[3].transform.position.x) { rl = sorted[2]; rr = sorted[3]; }
+                    else { rl = sorted[3]; rr = sorted[2]; }
+                }
+                if (FrontLeftWheel.WheelCollider == null) FrontLeftWheel = new Wheel { WheelCollider = fl };
+                if (FrontRightWheel.WheelCollider == null) FrontRightWheel = new Wheel { WheelCollider = fr };
+                if (RearLeftWheel.WheelCollider == null) RearLeftWheel = new Wheel { WheelCollider = rl };
+                if (RearRightWheel.WheelCollider == null) RearRightWheel = new Wheel { WheelCollider = rr };
+            }
+        }
+
         // Wheel array
         Wheels = new Wheel[4] { FrontLeftWheel, FrontRightWheel, RearLeftWheel, RearRightWheel };
 
-        foreach (var w in Wheels)
-            w.WheelCollider.ConfigureVehicleSubsteps(40, 13, 8);
+        for (int i = 0; i < Wheels.Length; i++)
+        {
+            if (Wheels[i].WheelCollider != null)
+                Wheels[i].WheelCollider.ConfigureVehicleSubsteps(40, 13, 8);
+        }
 
         // Drive wheel range
         switch (DriveType)
@@ -139,8 +174,9 @@ public class CarController : MonoBehaviour
 
     void Update()
     {
-        foreach (var w in Wheels)
-            w.UpdateVisual();
+        if (Wheels == null) return;
+        for (int i = 0; i < Wheels.Length; i++)
+            Wheels[i].UpdateVisual();
     }
 
     void FixedUpdate()
@@ -156,17 +192,21 @@ public class CarController : MonoBehaviour
         // Apply handbrake
         if (inHandBrake)
         {
-            RearLeftWheel.WheelCollider.brakeTorque  = MaxBrakeTorque * 1.5f;
-            RearRightWheel.WheelCollider.brakeTorque = MaxBrakeTorque * 1.5f;
-            FrontLeftWheel.WheelCollider.brakeTorque = 0;
-            FrontRightWheel.WheelCollider.brakeTorque = 0;
+            if (RearLeftWheel.WheelCollider != null) RearLeftWheel.WheelCollider.brakeTorque  = MaxBrakeTorque * 1.5f;
+            if (RearRightWheel.WheelCollider != null) RearRightWheel.WheelCollider.brakeTorque = MaxBrakeTorque * 1.5f;
+            if (FrontLeftWheel.WheelCollider != null) FrontLeftWheel.WheelCollider.brakeTorque = 0;
+            if (FrontRightWheel.WheelCollider != null) FrontRightWheel.WheelCollider.brakeTorque = 0;
         }
 
-        for (int i = 0; i < Wheels.Length; i++)
+        if (Wheels != null)
         {
-            if (!inHandBrake)
-                Wheels[i].WheelCollider.brakeTorque = currentBrake;
-            Wheels[i].FixedUpdate();
+            for (int i = 0; i < Wheels.Length; i++)
+            {
+                if (Wheels[i].WheelCollider == null) continue;
+                if (!inHandBrake)
+                    Wheels[i].WheelCollider.brakeTorque = currentBrake;
+                Wheels[i].FixedUpdate();
+            }
         }
     }
 
@@ -194,8 +234,8 @@ public class CarController : MonoBehaviour
         {
             float fwdStiff  = brake ? 0.7f : 1.0f;
             float sideStiff = brake ? 0.45f : 1.0f;
-            RearLeftWheel.PG_WheelCollider.UpdateStiffness(fwdStiff, sideStiff);
-            RearRightWheel.PG_WheelCollider.UpdateStiffness(fwdStiff, sideStiff);
+            if (RearLeftWheel.PG_WheelCollider != null) RearLeftWheel.PG_WheelCollider.UpdateStiffness(fwdStiff, sideStiff);
+            if (RearRightWheel.PG_WheelCollider != null) RearRightWheel.PG_WheelCollider.UpdateStiffness(fwdStiff, sideStiff);
         }
 
         inHandBrake = brake;
@@ -208,8 +248,11 @@ public class CarController : MonoBehaviour
                           transform.TransformDirection(Vector3.forward), Vector3.up);
 
         // Front wheels turn cleanly
-        Wheels[0].WheelCollider.steerAngle = currentSteerAngle;
-        Wheels[1].WheelCollider.steerAngle = currentSteerAngle;
+        if (Wheels != null && Wheels.Length >= 2)
+        {
+            if (Wheels[0].WheelCollider != null) Wheels[0].WheelCollider.steerAngle = currentSteerAngle;
+            if (Wheels[1].WheelCollider != null) Wheels[1].WheelCollider.steerAngle = currentSteerAngle;
+        }
 
         // Auto-Straightening: When player releases steering (or is nearly centered),
         // rapidly damp angular spin so car goes laser-straight and NEVER gets stuck turning!
@@ -238,9 +281,19 @@ public class CarController : MonoBehaviour
 
         // Average drive wheel RPM
         float minRPM = 0f;
-        for (int i = firstDriveWheel + 1; i <= lastDriveWheel; i++)
-            minRPM += Wheels[i].WheelCollider.rpm;
-        minRPM /= (lastDriveWheel - firstDriveWheel + 1);
+        int wheelCount = 0;
+        if (Wheels != null)
+        {
+            for (int i = firstDriveWheel; i <= lastDriveWheel && i < Wheels.Length; i++)
+            {
+                if (Wheels[i].WheelCollider != null)
+                {
+                    minRPM += Wheels[i].WheelCollider.rpm;
+                    wheelCount++;
+                }
+            }
+        }
+        if (wheelCount > 0) minRPM /= wheelCount;
 
         if (!inCutOff)
         {
@@ -273,33 +326,51 @@ public class CarController : MonoBehaviour
                     motorTorque = 0;
 
                 float maxWheelRPM = allGearsRatio[CurrentGear + 1] * EngineRPM;
-                for (int i = firstDriveWheel; i <= lastDriveWheel; i++)
+                if (Wheels != null)
                 {
-                    Wheels[i].WheelCollider.motorTorque = Wheels[i].WheelCollider.rpm <= maxWheelRPM
-                        ? motorTorque : 0;
+                    for (int i = firstDriveWheel; i <= lastDriveWheel && i < Wheels.Length; i++)
+                    {
+                        if (Wheels[i].WheelCollider != null)
+                        {
+                            Wheels[i].WheelCollider.motorTorque = Wheels[i].WheelCollider.rpm <= maxWheelRPM
+                                ? motorTorque : 0;
+                        }
+                    }
                 }
             }
             else
             {
                 currentBrake = MaxBrakeTorque;
-                for (int i = firstDriveWheel; i <= lastDriveWheel; i++)
-                    Wheels[i].WheelCollider.motorTorque = 0;
+                if (Wheels != null)
+                {
+                    for (int i = firstDriveWheel; i <= lastDriveWheel && i < Wheels.Length; i++)
+                    {
+                        if (Wheels[i].WheelCollider != null)
+                            Wheels[i].WheelCollider.motorTorque = 0;
+                    }
+                }
             }
         }
         else
         {
             currentBrake = 0;
-            for (int i = firstDriveWheel; i <= lastDriveWheel; i++)
-                Wheels[i].WheelCollider.motorTorque = 0;
+            if (Wheels != null)
+            {
+                for (int i = firstDriveWheel; i <= lastDriveWheel && i < Wheels.Length; i++)
+                {
+                    if (Wheels[i].WheelCollider != null)
+                        Wheels[i].WheelCollider.motorTorque = 0;
+                }
+            }
         }
 
         // Automatic gearbox
-        if (AutomaticGearBox)
+        if (AutomaticGearBox && Wheels != null)
         {
             bool forwardSlipping = false;
-            for (int i = firstDriveWheel; i <= lastDriveWheel; i++)
+            for (int i = firstDriveWheel; i <= lastDriveWheel && i < Wheels.Length; i++)
             {
-                if (Wheels[i].CurrentForwardSlip > MaxForwardSlipToBlockGear)
+                if (Wheels[i].WheelCollider != null && Wheels[i].CurrentForwardSlip > MaxForwardSlipToBlockGear)
                 { forwardSlipping = true; break; }
             }
 
