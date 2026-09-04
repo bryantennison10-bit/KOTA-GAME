@@ -1,0 +1,2255 @@
+fileFormatVersion: 2
+guid: 25f08b83d25fad04c9ad9fb982d34e72
+ModelImporter:
+  serializedVersion: 21300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 7 wonder boarders
+    second: {fileID: 2100000, guid: e40cf0d734e635a4a8cb313a86610c2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 7 wonder boarders.001
+    second: {fileID: 2100000, guid: ff4788ec43bbe484e9ea94bae0f912bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BG 66
+    second: {fileID: 2100000, guid: 9bf81d29363c09741ac71ab96db0b3e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BG 77
+    second: {fileID: 2100000, guid: 955f4958818fdf14c90994b019a8da22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BG 888
+    second: {fileID: 2100000, guid: 8727a09443313224a96341da527729b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DefaultMaterial
+    second: {fileID: 2100000, guid: 8db264c29b942e04286d716ce792a758, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass
+    second: {fileID: 2100000, guid: 9d8c9a09c0c337d449ab2e24ac26105e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MATE1
+    second: {fileID: 2100000, guid: 9db68620f18ae7b44a1fecc4245c3c96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Materiais
+    second: {fileID: 2100000, guid: d2bc94ce89dedb54c88f0a771e3ded93, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Materiais_001
+    second: {fileID: 2100000, guid: c5b22c533f3bdea49b6644f73506c1ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Materiais_010
+    second: {fileID: 2100000, guid: bc087328ea3d47b4786e4cc7b661e230, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: c02a9c1719f4c124ab18baaa1e805581, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #100
+    second: {fileID: 2100000, guid: c9f67b4dd382fd1448c30812916f5da1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #101
+    second: {fileID: 2100000, guid: f2d89badbbe8ff74f9cdc3b110a7ee97, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #136
+    second: {fileID: 2100000, guid: 6b06e0926d1a14e499926d8f416fb9cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #159
+    second: {fileID: 2100000, guid: 100091cf30ba5fc48a87160156542346, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #160
+    second: {fileID: 2100000, guid: 46ab28e66b397fa45952bdd37a8998de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #161.001
+    second: {fileID: 2100000, guid: 1b023dbd8bbf23641b47796a7757b90a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #161.002
+    second: {fileID: 2100000, guid: 0d82a5d434761bb4c92be813461c2d3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #161.003
+    second: {fileID: 2100000, guid: 6dfe6093ab7fc554cae6f31536d2d2b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #161.004
+    second: {fileID: 2100000, guid: b6e4b6418e2a10041a87ceb50e40a253, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #161.005
+    second: {fileID: 2100000, guid: a02dc88aa8948a54e86f0cd09214363c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #162
+    second: {fileID: 2100000, guid: 760b93fc67bbe044ebfa12288cc244e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #163
+    second: {fileID: 2100000, guid: 027845b46b3d9dc489615e035adc0ac2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #164
+    second: {fileID: 2100000, guid: 5e01291f9a3c03846b5905095a0dd456, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #17
+    second: {fileID: 2100000, guid: 7ce5759d53926b24b9599fbf0a00e147, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #18.001
+    second: {fileID: 2100000, guid: 2534f0ce02e6be143973948a3ed71f6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #19
+    second: {fileID: 2100000, guid: f977ba843ad704243b0a7b0667afcec6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #2
+    second: {fileID: 2100000, guid: f68db9a949af4354e8c4dfcd62927612, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #22.001
+    second: {fileID: 2100000, guid: 4c615f844465ee84aace9348f784ee17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #25
+    second: {fileID: 2100000, guid: b2fa888094395d14abe604cae8370d90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #25.001
+    second: {fileID: 2100000, guid: b1075f23e0b0e9b4eaedc2dbd1950dee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #25.002
+    second: {fileID: 2100000, guid: e81ee4673d8343b4d990b838a64a44fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #25.004
+    second: {fileID: 2100000, guid: 377ce7e0672e9374da5cdc289320c512, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #25.008
+    second: {fileID: 2100000, guid: 1289041344a3cbb4e89b24205ab7bc8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #25.009
+    second: {fileID: 2100000, guid: 0c5d8e3cbc4cf0441910aeb0c3004c44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #26
+    second: {fileID: 2100000, guid: ad44875d91f8882428d2f7ff6d91ff02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #26.001
+    second: {fileID: 2100000, guid: ca80184414acd264ebf14cd2fb6d296e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #26.002
+    second: {fileID: 2100000, guid: c5f28e560b350ef479cb5d0feabdaa52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #26.003
+    second: {fileID: 2100000, guid: af7f7f3bb54eec84099eb89284596f91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #26.004
+    second: {fileID: 2100000, guid: 7d9a61ae019809f48804ef429cef2ab0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #27
+    second: {fileID: 2100000, guid: e4bb1dbd36832254d8ba5045547b7b5d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #27.001
+    second: {fileID: 2100000, guid: c6e0ed9bc2bd14f41939c9dc04726f23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #27.002
+    second: {fileID: 2100000, guid: a08768559c8799c4e91f66538e6231c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #27.003
+    second: {fileID: 2100000, guid: af6b657c4535b804ea0ba94d02daf67a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #28
+    second: {fileID: 2100000, guid: 16e5710eb93841d45b251eab763c98e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #28.001
+    second: {fileID: 2100000, guid: cfa3762beb4539a46b5e46d0a70f8da4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #28.002
+    second: {fileID: 2100000, guid: 5dafd0b97b48cd84c92361ffdc9001c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #29
+    second: {fileID: 2100000, guid: bbde67d1f48ba1d43887cf4a465d54fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #29.001
+    second: {fileID: 2100000, guid: 1bf8f52185facda4c9cd26d3a3d9c1c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #29.002
+    second: {fileID: 2100000, guid: cbe801c8e1504e04ba4d0b24c7e0a3ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #29.003
+    second: {fileID: 2100000, guid: 1566d0497e3eaa84793a118b19468b02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #3
+    second: {fileID: 2100000, guid: 1c56743fa9abf8d40a1029dfde6a6fc1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #30.001
+    second: {fileID: 2100000, guid: 229840d2e46c3494d96151a50dcea7e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #30.004
+    second: {fileID: 2100000, guid: 8835ca074c6376840895c0b5dcedb353, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #31.001
+    second: {fileID: 2100000, guid: 235fb93d1b674fc409ae63982ddef8c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #32.001
+    second: {fileID: 2100000, guid: 1a536b8835804394f873b1dcdea02899, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #33.001
+    second: {fileID: 2100000, guid: e3207443952f1bf47a4dd8f29d5d4fd9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #339
+    second: {fileID: 2100000, guid: 7eb7935cce52ce545bdd042121ef8073, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #340
+    second: {fileID: 2100000, guid: 176f3330327edd549a02bc9b0f3e1709, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #4
+    second: {fileID: 2100000, guid: 56fda336631d75b4896e3e07fd3470fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #78
+    second: {fileID: 2100000, guid: 6d489abad3b7edd48b3545bb4c45401d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 171e227fb07fe9c45a5e0de05d94be59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: c3d0905011dd2cb41b61a91da89294c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.003
+    second: {fileID: 2100000, guid: 76b12f5e97f08bd4389c37e108eb8a36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.004
+    second: {fileID: 2100000, guid: e1b223995baa30745a0e80cf37ebfdfc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.005
+    second: {fileID: 2100000, guid: ac8ac863d163530448cb72474d2b7fe2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.006
+    second: {fileID: 2100000, guid: 02f8aecb430030a4185b598750582cbe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.007
+    second: {fileID: 2100000, guid: 76e6f6ba9f0ecb8498ab2887499e54dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.008
+    second: {fileID: 2100000, guid: 474edb22bd37fea44abb771cae471c80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.009
+    second: {fileID: 2100000, guid: 0c7675978dd41c24f8e3f950f9ae0909, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.010
+    second: {fileID: 2100000, guid: 31ab9561aa5c43b41bdefb4a36ab46c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.011
+    second: {fileID: 2100000, guid: df1572aecc2abfb4698e1079742f6db7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.014
+    second: {fileID: 2100000, guid: 81ac7e573042faa449d7deb79f2bcb3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.015
+    second: {fileID: 2100000, guid: da0aca27dafb3dd4692dcb1b7f970434, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.016
+    second: {fileID: 2100000, guid: 7374077e6da0be74c96c18730f2bf4da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.017
+    second: {fileID: 2100000, guid: 52ff68f184d847f41817133a280fe689, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.018
+    second: {fileID: 2100000, guid: ea61dd797bb2f904a84e2e0f43d1f545, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.019
+    second: {fileID: 2100000, guid: 1225bb09a437b9341a43370039ca2bed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.020
+    second: {fileID: 2100000, guid: c90bcee82b988e14abe5baec7cefca29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.021
+    second: {fileID: 2100000, guid: 866bc9c0f5939c843a42c04bf1fb84a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.022
+    second: {fileID: 2100000, guid: 824ce5f4d5bdd9b4fb61839620395e8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.023
+    second: {fileID: 2100000, guid: 183a098faff37b04ca4e0a633103c1d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.024
+    second: {fileID: 2100000, guid: efbeb944d10942a41abc8c07287cf904, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.025
+    second: {fileID: 2100000, guid: 0747e8c8fcb92184089129d2737741d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.026
+    second: {fileID: 2100000, guid: 6e6e3fa965b264245aebef0fe7670865, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.027
+    second: {fileID: 2100000, guid: 03721749047e12e43b96220c352d4f11, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.028
+    second: {fileID: 2100000, guid: 58c31033d714edb43a88882249721e5f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.029
+    second: {fileID: 2100000, guid: 6fb912d9642ee074498e20cc02651e1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.030
+    second: {fileID: 2100000, guid: 5ecbdce94ab4ed0469eb458557faa1d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.031
+    second: {fileID: 2100000, guid: 64160b33770304044b6df967c52b348e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.032
+    second: {fileID: 2100000, guid: 9e74b1b6379d87649a31578f70aa950d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.033
+    second: {fileID: 2100000, guid: db1cbc0719462684483a16ab7a0b85e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.034
+    second: {fileID: 2100000, guid: c1b24efd8970c5042822ef02542f24c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.035
+    second: {fileID: 2100000, guid: 157b7f36db5a20b47a224d9b89a0a88d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.036
+    second: {fileID: 2100000, guid: bb114d940595a8b459bc0bfa1b954a64, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.037
+    second: {fileID: 2100000, guid: 79be6e7961cde704499d287904adcfe3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.038
+    second: {fileID: 2100000, guid: 883169fabe7c850428da200404c76b62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.039
+    second: {fileID: 2100000, guid: 361cfaff900fa7a4f995eda1c92c3f02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.040
+    second: {fileID: 2100000, guid: 8b02c3ac634167245afe03aa23adce4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.041
+    second: {fileID: 2100000, guid: 3c56bc102b9155d40b28ddc57008b5c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.042
+    second: {fileID: 2100000, guid: 3679655a850f34e4490e65726a98ea31, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.043
+    second: {fileID: 2100000, guid: 13f688936c7b83246aa1d5be2b8b880d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.044
+    second: {fileID: 2100000, guid: 855d2751a1a85614982b8aca7212a8e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.045
+    second: {fileID: 2100000, guid: dfe841f954478e54da014f0f1a951b40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.046
+    second: {fileID: 2100000, guid: 063df2d07aea3d44d909d9889cf53877, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.047
+    second: {fileID: 2100000, guid: 7d47952fa71786949958d1b39a4d8898, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.048
+    second: {fileID: 2100000, guid: e538959f61680fa49bb576dc297b6699, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.049
+    second: {fileID: 2100000, guid: c115d1973c404934cb7d35572e28a7fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.050
+    second: {fileID: 2100000, guid: 768bb0931371cdb46b0ad603763bbb16, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.051
+    second: {fileID: 2100000, guid: 4827933ebab90774cb5de197dae1c137, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.052
+    second: {fileID: 2100000, guid: 14d0920f11a9b994aac216872112694f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.053
+    second: {fileID: 2100000, guid: a53d01b55ac2b8e499d2146f548e7b0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.054
+    second: {fileID: 2100000, guid: 4b6011af16502564f957c52661b91eb3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.055
+    second: {fileID: 2100000, guid: 8264aa7d8d683ff4a9d88a41045383a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.058
+    second: {fileID: 2100000, guid: 8f98c453ca5965a41987712505963765, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.059
+    second: {fileID: 2100000, guid: 073fd6cc5debb6f4fb71f6120e504bdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.060
+    second: {fileID: 2100000, guid: 5b0ce4b3269d7bf4aaa91d12c34d08f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.061
+    second: {fileID: 2100000, guid: 77ef20a1d1f51024487a8f6c1a490bb2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.062
+    second: {fileID: 2100000, guid: 0e8d5fc749eecd84cbfdc086f6505afc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.067
+    second: {fileID: 2100000, guid: 59521018702ffa640be6f7d0cf8e0168, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.068
+    second: {fileID: 2100000, guid: 5e6517c1139138140901ff97846c222a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.069
+    second: {fileID: 2100000, guid: 12bebb58b3d00934ca01ef32c3047108, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.070
+    second: {fileID: 2100000, guid: ff311ecdac1a9174584d42adcec50227, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.072
+    second: {fileID: 2100000, guid: fb4fc72dfb4fa974b8698d8320f58a3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.073
+    second: {fileID: 2100000, guid: f2d71ad295cb99245b6e972f2c0fb2d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.074
+    second: {fileID: 2100000, guid: d2763fd3db4588945bfaa80f8ab47dde, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.075
+    second: {fileID: 2100000, guid: 90440889fc999e949a1b0de78790f190, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.076
+    second: {fileID: 2100000, guid: fd1794300f993624eafc3487d8dbd30c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.077
+    second: {fileID: 2100000, guid: 0e9a8da595409404e896c081d7051e95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.078
+    second: {fileID: 2100000, guid: 012ea7f2ea13c644e9e5842e210729d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.079
+    second: {fileID: 2100000, guid: 634c87d37a96308488c34c6f1d93fc19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.080
+    second: {fileID: 2100000, guid: fc9663286e2881b4b8a5a2183ba1e7c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.081
+    second: {fileID: 2100000, guid: 2833b69effaabf44c94f5841f3c42883, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.082
+    second: {fileID: 2100000, guid: e2d7a182bc5f1ca408778598be838d8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.083
+    second: {fileID: 2100000, guid: 39307c62e62353c46a7e42b9033593d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.085
+    second: {fileID: 2100000, guid: 6c226f6c790f0a8438ad7036c10d3a17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.086
+    second: {fileID: 2100000, guid: 7c73103d4cd46de43b1be2045b6fa992, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.087
+    second: {fileID: 2100000, guid: 3d05d6e6c3169d74dbb2b98354672b57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.089
+    second: {fileID: 2100000, guid: ff64b0f1de9b0a247bebebb7cef356fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.090
+    second: {fileID: 2100000, guid: 3cd0cb4f91cc4354e9e95a14539e3a2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.091
+    second: {fileID: 2100000, guid: b317955c3294f6349a257e5a51c161f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.093
+    second: {fileID: 2100000, guid: 0cea9c5f9af966f44b746250261cba05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.094
+    second: {fileID: 2100000, guid: 88204dc3738945942bfebb2703ff5967, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.095
+    second: {fileID: 2100000, guid: 52300fa11a225694daf40bfea72e7985, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.096
+    second: {fileID: 2100000, guid: 8642899c0c496554c98b946e4fcb2f61, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.097
+    second: {fileID: 2100000, guid: 66036605a860528448108d59a5ec7086, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.098
+    second: {fileID: 2100000, guid: 119b4269e26b54244b066cc652b99552, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.099
+    second: {fileID: 2100000, guid: 5d96c4221f7719f4eb5784120403749f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.100
+    second: {fileID: 2100000, guid: c2aee1e6674701e419813ab5d96b08b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.101
+    second: {fileID: 2100000, guid: 99ee06b00a120a44292125eeda21f8c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.103
+    second: {fileID: 2100000, guid: 21ee6e3883526974da269e7fa616875d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.104
+    second: {fileID: 2100000, guid: ce94b27a14031ec47bbbec139817bc15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.106
+    second: {fileID: 2100000, guid: 266a7f871ed21b043a5911385c22a4e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.107
+    second: {fileID: 2100000, guid: 810a1dc8b62ed25488420503bec624cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.108
+    second: {fileID: 2100000, guid: 93cad095fc0667e449c7afc92f0697b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.109
+    second: {fileID: 2100000, guid: 59bb7aeee583ee4489b1261ad26016b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.110
+    second: {fileID: 2100000, guid: bcc54f6838ea46b4ca036bd6b9ed2fec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.111
+    second: {fileID: 2100000, guid: 1b2670168873bd64a99302a127ae5cf9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.112
+    second: {fileID: 2100000, guid: c1a2e08fdc2772948ab9a0774a9be34d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.113
+    second: {fileID: 2100000, guid: 600793dc85dd2514383e18997d7c6369, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.114
+    second: {fileID: 2100000, guid: e56eeafe9acaeb34ebb9d16fced0de3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.115
+    second: {fileID: 2100000, guid: 1fc246bc016275541a173f7b03445020, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.117
+    second: {fileID: 2100000, guid: 37aa45e42c4a1f74487843305fc84ac6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.118
+    second: {fileID: 2100000, guid: 9df4708de7493294d861509d87e466b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.119
+    second: {fileID: 2100000, guid: cec84b5cd5e97ea4a93c2762e66bb18d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.120
+    second: {fileID: 2100000, guid: c23dc49dc34e2054b81442e592890bc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.121
+    second: {fileID: 2100000, guid: ba2f4d08ffd172c47a5d075eb127dce6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.122
+    second: {fileID: 2100000, guid: 08cf3dfd6b7586c4d9388a871cc0a73d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.123
+    second: {fileID: 2100000, guid: 5fb76835b06e06c42804f411a2fc59c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.124
+    second: {fileID: 2100000, guid: 49d3c72fbbc273d469477aff9df88e08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.126
+    second: {fileID: 2100000, guid: 6b61f7f29feb36449b48c85532686cf8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.127
+    second: {fileID: 2100000, guid: c521c53bc1dbb2d40a9263d70f3b166a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.128
+    second: {fileID: 2100000, guid: 06384c44c1eeb2642a3f164307345890, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.129
+    second: {fileID: 2100000, guid: 8ddd365a5325f4548afaacbc9d8899ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.130
+    second: {fileID: 2100000, guid: a0f9b119de8b7064c9faf736b35fe9d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.131
+    second: {fileID: 2100000, guid: 9c92aaef92f536c4ba21efd371e4e66f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metal
+    second: {fileID: 2100000, guid: c6d85f867c227544d9e297981acf08aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PAINT_1
+    second: {fileID: 2100000, guid: 2ab52304a94a3794f8e191b1456b66a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PAINT_2
+    second: {fileID: 2100000, guid: 82b3d4f5e0eaef14987461df3e13823c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PAINT_3
+    second: {fileID: 2100000, guid: 8252e5679cd9ffe439f8c289a66bd25b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Red wall
+    second: {fileID: 2100000, guid: f0c24ae2d540d214da4c691d668e2784, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rubber
+    second: {fileID: 2100000, guid: b0a165204f4fe0346a61ee81a49c517c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel Barricade
+    second: {fileID: 2100000, guid: 7a23cfc693f289a49864a1fbabf47e37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Steel Barricade.006
+    second: {fileID: 2100000, guid: 8777f5cd3665b394798d43476598aaa0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T B 1
+    second: {fileID: 2100000, guid: a0a92667b07479d418b0a95469575cac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T B 2
+    second: {fileID: 2100000, guid: 52ef433a991827a4d89ac17104272a7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T B 3
+    second: {fileID: 2100000, guid: aeaf3cbe8df98da40bc78b189d9976d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: White
+    second: {fileID: 2100000, guid: 46ac4a9829805254296516199682b485, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood_1
+    second: {fileID: 2100000, guid: 59576f1a6a9036b44ae2ac607977f078, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood_2
+    second: {fileID: 2100000, guid: 5e60f4705b25e7e4ba6cd65347e56130, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ZUO1
+    second: {fileID: 2100000, guid: 71225421db4370347bd18f3ab0058d0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: audience
+    second: {fileID: 2100000, guid: bfc9598bbea3981419bdfca4a9b0719a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: back 111
+    second: {fileID: 2100000, guid: 52d67f1c72da15f498abafc2e9548192, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: back 13333
+    second: {fileID: 2100000, guid: c257dc09a0a128f4ab1f524b34df6a91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: back 222
+    second: {fileID: 2100000, guid: 2850c3c54283e6e4689dc6c0201e9e33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: back ground 55
+    second: {fileID: 2100000, guid: 0149099954e98414d8b7bdce08814b7a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: back ground 88
+    second: {fileID: 2100000, guid: 87f808d668d71214cad45a4e7db9d257, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: black iron
+    second: {fileID: 2100000, guid: 7eaecad938c1d624d9e81c44c75fd8a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: boarder
+    second: {fileID: 2100000, guid: ea8d489039aae1143a95e1b54de977b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: boarder.001
+    second: {fileID: 2100000, guid: a8105475a732a87419e6ec88112028f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: boarders.002
+    second: {fileID: 2100000, guid: 9d818046695d062459df86bd9dfa3efd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: building
+    second: {fileID: 2100000, guid: f1a7675a54c018445b72b5442b396e13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: car all
+    second: {fileID: 2100000, guid: 4d11797ebb5630d4b80f576b17d60bc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: door
+    second: {fileID: 2100000, guid: 41317bb0039c92e4e92109a265f43ad2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: door.001
+    second: {fileID: 2100000, guid: b79e7f858c610994db0ca51da17b9b62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: eiffel
+    second: {fileID: 2100000, guid: f29cec7462c51f249b57da4ebac3df09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: front wall
+    second: {fileID: 2100000, guid: e79cbf0394364914387f0272e210801e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: he Leaning Tower of Pisa
+    second: {fileID: 2100000, guid: bedd201e8fc6b074faf437ebe4a49aa8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iron po
+    second: {fileID: 2100000, guid: 7cd710fc86a6b70489494308bfaa1698, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: jail mandir
+    second: {fileID: 2100000, guid: 2ddca2b8148c9a44cb3d064b96aaab3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: kota name 2 .001
+    second: {fileID: 2100000, guid: d8d5dc4ac678aa947a3b37b4d893baec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: kota name 2_
+    second: {fileID: 2100000, guid: 10856936fdc639f4a94dbcf9087b0d66, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert2
+    second: {fileID: 2100000, guid: 2fe07a1d0565d7d43b2ae6983c942960, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert2.003
+    second: {fileID: 2100000, guid: d0a7e8aefc4049048958db2bb86ebd9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: light color
+    second: {fileID: 2100000, guid: a49c1637a9e27724cb815d4e11e3610c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: light color.001
+    second: {fileID: 2100000, guid: 4b7f2ca102797ff429eabde294f2d76b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: light iron.001
+    second: {fileID: 2100000, guid: ce96cf9a4482a214ca055a8829da18c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: light iron.002
+    second: {fileID: 2100000, guid: 501662b3c909ca047bda81ddebb9878f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lights outer glass
+    second: {fileID: 2100000, guid: d38b465a7be88b14ca4f7232ae12f851, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mandir back ground
+    second: {fileID: 2100000, guid: 9f2dc9577aaeac245a6ff8a0edd82714, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mandir color
+    second: {fileID: 2100000, guid: 52bbe666f07318848b08fefd362948da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mandir text
+    second: {fileID: 2100000, guid: de0ecc66afd859c439912e6776006855, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: object_0.001
+    second: {fileID: 2100000, guid: 9e9072969bb024045be184a18cae8376, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: object_1.001
+    second: {fileID: 2100000, guid: 88e640ff91bc83f40ada5c32d2a8d658, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: object_2.001
+    second: {fileID: 2100000, guid: d3e797dc877d3fa48b28c7e6f2bffea4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: object_3.001
+    second: {fileID: 2100000, guid: f2b693dbc9e96244587349d48e65f033, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: out wall
+    second: {fileID: 2100000, guid: ca011a8aa5a8c6549980eb34c3b357c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: phong1
+    second: {fileID: 2100000, guid: 97451d666bf4bd54f8718c9fe309331b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: phong2
+    second: {fileID: 2100000, guid: fdf4f6f48c3891a459358664dec40c2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: poster
+    second: {fileID: 2100000, guid: 525521336cbeeb546b7c363c647b3dbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: poster.002
+    second: {fileID: 2100000, guid: 4a7f7f939cd83ae44b4f2ff2af379abc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: red
+    second: {fileID: 2100000, guid: ba9cd4caac8585f4f944fd18940e6d6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: red stone
+    second: {fileID: 2100000, guid: 2de94f1a84af5a64f97923611d0a65cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: red wall
+    second: {fileID: 2100000, guid: c70fd0acc0c8a614181aadb1029a7cde, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: road
+    second: {fileID: 2100000, guid: 402545de10a562047b7d267b08fdae13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: road side
+    second: {fileID: 2100000, guid: 9646595519aead94181f0087007f84aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: shop 5.1
+    second: {fileID: 2100000, guid: 61b7d3a0baa1608418ebd5e78d8af2d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: shop 6.1
+    second: {fileID: 2100000, guid: 2c6a2cd4c7303514eaba6ad69cf707e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: shop 7.1
+    second: {fileID: 2100000, guid: f9cc347b37df8b6469ea1514de3e0065, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: shop shutter.001
+    second: {fileID: 2100000, guid: 84f36938d81345546825b1516c6e65ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: small windows
+    second: {fileID: 2100000, guid: 703f829304b98094bad76cd7ff810cd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: stone
+    second: {fileID: 2100000, guid: 121baf3ed6cd9c74d9972a485c60d2b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: stone.001
+    second: {fileID: 2100000, guid: d4c678861d399e44f9dada144b7262b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: top boarder
+    second: {fileID: 2100000, guid: 41140f1d3c1900d4a83b762329e614e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wall
+    second: {fileID: 2100000, guid: 58b9cf6008d19084f947a26f615a7aa1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wall boarder.001
+    second: {fileID: 2100000, guid: d7d703642f2b5754f939dd8860a46cbc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wall.002
+    second: {fileID: 2100000, guid: d37dc997de8b2414c96ecf38e9a8feaa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows
+    second: {fileID: 2100000, guid: e2c3c8b8e1795f5479dfdf879e0791d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows 2
+    second: {fileID: 2100000, guid: 60047f17537829046b6c3d5275fcd403, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows check.001
+    second: {fileID: 2100000, guid: c05760cce87c9b44f88df0e7fad5f264, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows white.001
+    second: {fileID: 2100000, guid: 2f983c7b4863ef142910d44649be9118, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows.001
+    second: {fileID: 2100000, guid: d7eb27110cff402469f75538853bf406, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows.002
+    second: {fileID: 2100000, guid: b7e4770184b301f40b8677624547089d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: windows.004
+    second: {fileID: 2100000, guid: 5417497a19b9a0e4ebab3214177361d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: yellow arrow
+    second: {fileID: 2100000, guid: 5faac7522a1a98b45b858c3e319872f2, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 0df33b2
+    second: {fileID: 2800000, guid: 6eec9abc6a96ffd43a911b6f58f7c016, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 10076_pisa_tower_v1_diffuse
+    second: {fileID: 2800000, guid: e8d2fc6f1356f9d46a6f819a2b62edea, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 2
+    second: {fileID: 2800000, guid: 6a0f789d1d4692247b5561fbf4550c3f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 2 IMG_2312
+    second: {fileID: 2800000, guid: 23e2131dcccf5d240b4461ee1b43f95b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 2 caution-tape-r
+    second: {fileID: 2800000, guid: b968ef1667e88f447b6de5945950c698, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 2 green-om
+    second: {fileID: 2800000, guid: 7efb84686428fcf4a9ce8aac29403154, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 2 shop shutter
+    second: {fileID: 2800000, guid: 6fdcdf0382b1684498e14026b9b44394, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 20011-Photoroom
+    second: {fileID: 2800000, guid: ab1fc5b35027e4c4083b4fc8c7f26c56, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 29c861
+    second: {fileID: 2800000, guid: ade7f73d5ef8fbf40a0ea77779012552, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: '3 railing side '
+    second: {fileID: 2800000, guid: 0d47914a4ef5ec24f956676dd9b9794f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 360_FY-
+    second: {fileID: 2800000, guid: 03afac09929c02046b2e9a8939093dda, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: '4 minare '
+    second: {fileID: 2800000, guid: df7deef6ee26aa94996082ef139cdce5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 460-4601219_gate-computer-icons-wrought-iron-windows-metafile-door
+    second: {fileID: 2800000, guid: 0c0051b923f70b94983f6ae11e6286b3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BG 66
+    second: {fileID: 2800000, guid: f82719fd49e91ed44a7ea683fda37317, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BG 77
+    second: {fileID: 2800000, guid: 7b04a32c0998b324b9c52f68653ab0ac, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'BG 888 '
+    second: {fileID: 2800000, guid: 2d25deebf0bf7f9409a27e2f436405d6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Background and detail of Old rusted zinc wall
+    second: {fileID: 2800000, guid: 4f8f1620178bcb440905d82efb18c1fb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Brick Wall Texture Background Stock Photo - Image of brown, texture_
+        15815940
+    second: {fileID: 2800000, guid: 83ac7daed39beea48983c12845d72c1d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Browse _ Reliable and Energy Efficient Doors and Windows
+    second: {fileID: 2800000, guid: 9a1c88ee8ea50864787f3530e8cae16d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Browse _ Reliable and Energy Efficient Doors and Windows - Copy
+    second: {fileID: 2800000, guid: 0cf7a264061548545a8a594d4c7f1138, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'CM poster 1 '
+    second: {fileID: 2800000, guid: cad9ab6012ea1004ea81056ff04c8479, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 2
+    second: {fileID: 2800000, guid: 10eea42108169c049a906a042dacc6e5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 3
+    second: {fileID: 2800000, guid: 408561fee1efece4f9845fa6b0733a7f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 4
+    second: {fileID: 2800000, guid: bd7e156fc3b65bf439b76dacb0893308, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 5
+    second: {fileID: 2800000, guid: 174df5c0f7ddd2c41a6ecd2aaf60f133, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 6
+    second: {fileID: 2800000, guid: d43bc5f451378e346bb1a1eb8c31b432, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 7
+    second: {fileID: 2800000, guid: f5efda2dafdfd30499bb71f934fcadc8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 8
+    second: {fileID: 2800000, guid: d4c476ecc17836947bd45a7e278b8483, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CM poster 9
+    second: {fileID: 2800000, guid: f6c701c5c5d3f6a44bc6058351ed7a2f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ChatGPT Image Oct 3, 2025, 03_04_34 PM
+    second: {fileID: 2800000, guid: 688df14caa3946643b2d6fcefc65f918, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Flint - Revestimento e Pavimento Cer\xE2mico - Revigr\xE9s - Copy"
+    second: {fileID: 2800000, guid: 84fdd0b9705826046b2a2860ffbf9104, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Flint - opy
+    second: {fileID: 2800000, guid: c68eb217f358684498ffbb12e29dd119, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Flint - y
+    second: {fileID: 2800000, guid: 25493511cf0f8074f8dc47e83b2b7fe9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: H3
+    second: {fileID: 2800000, guid: ef41a9c8179bd0f4c9234d24ff8acd60, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: IMG_22941-Photoroom
+    second: {fileID: 2800000, guid: 5336c30d702a3fb42b5ea4bd8af439e1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jf 1990 - Copy
+    second: {fileID: 2800000, guid: 3ba6bb36515b7864ab25831459c048fa, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Jf Phm
+    second: {fileID: 2800000, guid: 6e2cc73d79e495f4381f96129410b6ed, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Khadakdeola_Hanuman_Temple
+    second: {fileID: 2800000, guid: 28110f47079ba174482966ade9c2bd64, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: MetalBar
+    second: {fileID: 2800000, guid: a1fc50e4b7cdbca4a85b1022cc32be2f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Photoroom
+    second: {fileID: 2800000, guid: a30987b47f52cd24d8bb4392cbaf0e3a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Pools coatings concrete texture seamless 01271
+    second: {fileID: 2800000, guid: da77a62a0456bcf488af1e3530a7cf5f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: RAJNAGAR LOGO @4x
+    second: {fileID: 2800000, guid: dcfb85ca1a5bd964da0f7f13af2d5c99, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'Road '
+    second: {fileID: 2800000, guid: 1ececd191919e7a47a4f51feaf33d937, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Road 2
+    second: {fileID: 2800000, guid: f3888dc6e014b4b41a40f8d243d55c3a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screensho4
+    second: {fileID: 2800000, guid: 0be22fd14f42db04c9110c00e806cffb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-17 152346
+    second: {fileID: 2800000, guid: 4f6f434fac2065e479bfc7fe1b7fa011, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-20 101850
+    second: {fileID: 2800000, guid: 562090097c3296f48b069f38e6528c51, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-20 160300
+    second: {fileID: 2800000, guid: 0a59879d45cd6904ab63f0994df04e1b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-20 160406
+    second: {fileID: 2800000, guid: 701628b6524d5ae44a8ea2fa25a237bc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-24 113044
+    second: {fileID: 2800000, guid: 6156488d146c1aa4bbc00c4620c6194e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-26 152013
+    second: {fileID: 2800000, guid: ac235e9ea7a847f4a89ee7527a2407fa, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-26 152101
+    second: {fileID: 2800000, guid: 8944ff7bf893c0d4aaed9abbf6f6aa2c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-09-26 152200
+    second: {fileID: 2800000, guid: 1c0b0fedb8a69cb4fb768091a2c400b1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-10-01 144814
+    second: {fileID: 2800000, guid: 419ad5ed557cde54a8276d0b82211490, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-10-01 163729
+    second: {fileID: 2800000, guid: 9c45995a4da319b4ab3cab6a2cc9a890, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Screenshot 2025-10-12 025505
+    second: {fileID: 2800000, guid: 030aa982204b94a4da965437129c2823, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Sep 18, 2025, 12_49_34 PM
+    second: {fileID: 2800000, guid: b33fc27ed8cf5c9449e5add979d1a1db, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T B 2
+    second: {fileID: 2800000, guid: 06536025d6aad004e8ea8be4e4e44346, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T B 3
+    second: {fileID: 2800000, guid: e7da91d3e8b5b0e459a1ab1049ca2962, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: T b 1
+    second: {fileID: 2800000, guid: 119ba81b5923b8248bab68f678f09282, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Trees1
+    second: {fileID: 2800000, guid: 8623cbaa9d6e5a34da0880192e018f96, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Untitled-1
+    second: {fileID: 2800000, guid: fb5d6756cdc8e4d488790f86a605d576, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp
+    second: {fileID: 2800000, guid: 0329233f7a8eddd488e07a518bebd712, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-19 at 3.03.04 PM (1)
+    second: {fileID: 2800000, guid: 604c170be9c12444a817bc4d38fad0cb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-19 at 3.03.04 PM (3)
+    second: {fileID: 2800000, guid: 6d5cd4aa946bd6248832edbf571b1c1c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-19 at 3.03.05 PM
+    second: {fileID: 2800000, guid: f44f73fa1957aed478e7a7da24096964, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-20 at 3.31.55 PM
+    second: {fileID: 2800000, guid: ee18b0540f514004b9296c8462854781, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-22 at 3.27.00 PM
+    second: {fileID: 2800000, guid: 930bca5950d32d24194c69564244b611, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-22 at 3.27.01 PM
+    second: {fileID: 2800000, guid: afb04464bc160644f8d305e1cf66b90f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: WhatsApp Image 2025-09-22 at 3.27.01 PM (1)
+    second: {fileID: 2800000, guid: 3026d358170979948bc42cf96f11953a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Windows
+    second: {fileID: 2800000, guid: 6766624f811a5a544bed940b588cd64b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: asphalt_seamless_
+    second: {fileID: 2800000, guid: 0a7c4d064396f9b4dbb3bbd48632cebd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: back  222
+    second: {fileID: 2800000, guid: 225b00230000f144a8e7529649fc5b77, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: back 111
+    second: {fileID: 2800000, guid: f585a713070d18e4685ce624a2b5a856, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: back 13333
+    second: {fileID: 2800000, guid: d717815573dea444fb1528066fb5a363, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: back ground 55
+    second: {fileID: 2800000, guid: de2e3951dfdc6af4e90edda97f96cb77, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: back ground 88
+    second: {fileID: 2800000, guid: 96415f732cf12c44b9f5ab279f0d01ab, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: body
+    second: {fileID: 2800000, guid: 71a994522ebb92a4c94a489f8e66f2c2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: cars all
+    second: {fileID: 2800000, guid: 77fc4d9f6192beb4cb86915674b79618, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download
+    second: {fileID: 2800000, guid: 427c9e2bb975ad34f8a319e1fc696ee1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (1)
+    second: {fileID: 2800000, guid: 25fe07118ee5833448e339c6f68e90ff, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (10)
+    second: {fileID: 2800000, guid: 5bdf03829a226534d80244d2f1e2f70a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (11)
+    second: {fileID: 2800000, guid: b7b4fd136e5cf0345b1c61212f2959a7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (12)
+    second: {fileID: 2800000, guid: 8cd887afd8966e345b072fbb10bbfe46, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (13)
+    second: {fileID: 2800000, guid: e76f730ef7c49474b86e296c3a949a79, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (17)
+    second: {fileID: 2800000, guid: 5ad762fe670484b40bbfc5cf4a7bf2e1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (18)
+    second: {fileID: 2800000, guid: d950e810cddda7945b1c5fbd716c33d6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (2)
+    second: {fileID: 2800000, guid: dadde20f162d378488e6c51526be9876, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (4)
+    second: {fileID: 2800000, guid: 8850dfbfe73d34f4cbce3e3240f3afa3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: download (9)1
+    second: {fileID: 2800000, guid: 5b9cb447f84291647b157d0d34147004, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: dr poster 2
+    second: {fileID: 2800000, guid: ed19cbc98009ca943b90aadeec824bfa, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: dr poster 3
+    second: {fileID: 2800000, guid: bab51b62d1bf02c41ad6f314451457b2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: dr poster 4
+    second: {fileID: 2800000, guid: 5221c74d8a125af45ba3b926cfc6cfcb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: dr poster 5
+    second: {fileID: 2800000, guid: 1b259c7d51d87494d870250fb70167bb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: free-wall
+    second: {fileID: 2800000, guid: 6cbe17c4137813f4da276db8bcb8a409, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gate gold mandir
+    second: {fileID: 2800000, guid: 31ba4e4f32976174693177fc9635ed13, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: granite tile texture
+    second: {fileID: 2800000, guid: d4cb77c22eb3b4441af410b6966269bd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: grass
+    second: {fileID: 2800000, guid: e99e83de5a6a43b4dab78ff5588a017e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gray-cement-wall-9
+    second: {fileID: 2800000, guid: 76f81890175a99843a109c6e1254c288, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ground
+    second: {fileID: 2800000, guid: 680361a7a8bea314881aef5d1184527d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h1
+    second: {fileID: 2800000, guid: ee9a7cadaecd7484ebdf088fd9d4e8c1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h10
+    second: {fileID: 2800000, guid: 08a51e66a9150e442b0666a223f6ed09, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h11
+    second: {fileID: 2800000, guid: 852587816c0864f439444fae91811111, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h12
+    second: {fileID: 2800000, guid: b8c9b16f0baaf9a41ba43479e1e1579a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h13
+    second: {fileID: 2800000, guid: 7061fe4434568974ba5620f86db98fc7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h14
+    second: {fileID: 2800000, guid: 17884fb02acc7fb4893c85c9562cd266, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h15
+    second: {fileID: 2800000, guid: 778c0bf89fbeed843b10910265b28c97, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h16
+    second: {fileID: 2800000, guid: d66c42b893139524eb3c35b45d0b5e22, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h17
+    second: {fileID: 2800000, guid: c9b013d7030dc934fbbec11b870b6879, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h2
+    second: {fileID: 2800000, guid: daecbf508871bbe4085efdad6abf504d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h4
+    second: {fileID: 2800000, guid: fb3f18901308c0b4e83eafee6dc14274, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h5
+    second: {fileID: 2800000, guid: bfb885fac26a88e4aad4e6e7e1992126, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h6
+    second: {fileID: 2800000, guid: 04a5c71163b1c2a4899604de405a306d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h7
+    second: {fileID: 2800000, guid: e985bbc100b1d1940a72347c7df444d6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h8
+    second: {fileID: 2800000, guid: 7f755dd7c5cccae4ab186778659ebf54, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: h9
+    second: {fileID: 2800000, guid: 695d15ae75b5c0c438e019cebb7fe61c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: hores 111
+    second: {fileID: 2800000, guid: 5ea9f63a746fbf04b8acee8c4664fd73, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'ice cream truck '
+    second: {fileID: 2800000, guid: f674511391061494785f5d794584d2e2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: images
+    second: {fileID: 2800000, guid: a5b975e82e92b714ab9ce8ccbac84117, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'jail mandir '
+    second: {fileID: 2800000, guid: ffddd048bc9b3a34baaa95fe3f7ab08f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'jali '
+    second: {fileID: 2800000, guid: a3495fb2940d7884f97b5351fbfb51f0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'kota name 2 '
+    second: {fileID: 2800000, guid: 0b7b83eced363d44785aa18c60946c01, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 10
+    second: {fileID: 2800000, guid: b63a5baab7acab74ab22a85f577e3df3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 11
+    second: {fileID: 2800000, guid: 97f7c77c94a89f148b4fd5a68f9da45b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 12
+    second: {fileID: 2800000, guid: b29b729832472e946852995509077e7d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 13 (2)
+    second: {fileID: 2800000, guid: 2a6452b44ddd56241b4d3174ee1931a0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 14
+    second: {fileID: 2800000, guid: be9e9db17cef37d43ab3e8c7177ea0dc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 3
+    second: {fileID: 2800000, guid: 19fbf2395ba64b442a808a667e0f3ad3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 4_
+    second: {fileID: 2800000, guid: 02d54500400b3ea4b94e964cb69b9886, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 5
+    second: {fileID: 2800000, guid: 3d3d5271a0d37e9468d0c1cb6c50bfc5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 6
+    second: {fileID: 2800000, guid: 22cbf53c7ef068448a201c3ac0e863cc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 7
+    second: {fileID: 2800000, guid: b528c4cd325978a46a3fe3abf30fd9fc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 8
+    second: {fileID: 2800000, guid: eee7c20a902fa38428238829462fa3dc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kst poster 9
+    second: {fileID: 2800000, guid: 5e6fdc338c6a8eb4da35851dbbebd353, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: lucky burj wall
+    second: {fileID: 2800000, guid: b50c9437b25a9fe439e07984d2274908, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: m
+    second: {fileID: 2800000, guid: 15be2e2fae59118498a4458cd617b57c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'mandi '
+    second: {fileID: 2800000, guid: 3b30bfcdd53170a4c9c4a3549c8a9289, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: mandir back ground
+    second: {fileID: 2800000, guid: 314916aadaf8d3b40894efffac10152f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: nemo et dory
+    second: {fileID: 2800000, guid: 8a084b5f7dc855f4ab715604bc111ff7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: old-peeling-136497-2126
+    second: {fileID: 2800000, guid: 3b4d37be253ebe146b36fa43b9b491f3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: photo-1476897017502-219c9169bd6f
+    second: {fileID: 2800000, guid: eb8d9e07b8379634a8ff36ea3e70898a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: photoom
+    second: {fileID: 2800000, guid: dc199e8523c04b5438097bb26265e847, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: police board
+    second: {fileID: 2800000, guid: e75e40482e23ecc48aa12b07b5dc5236, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'police station 2 '
+    second: {fileID: 2800000, guid: 74c96052f8c91614f82c748c0245db34, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: poster 002
+    second: {fileID: 2800000, guid: 27cdb7b74ca74f74da51b055421f350c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: premium1
+    second: {fileID: 2800000, guid: 83b3746a92a775c44ac32d1d075600f4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'railing 2  '
+    second: {fileID: 2800000, guid: 186126b511bcabb4095d2905a030078a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: railing 44 (2)
+    second: {fileID: 2800000, guid: fa2084bd9eb15b24ba8478f6fc42503e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: railing 55
+    second: {fileID: 2800000, guid: 774bfed05127f8544aac99a182f7d2ec, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: red wall texture
+    second: {fileID: 2800000, guid: 9dd3db7117a83394b830058039bca501, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: red-brick-53
+    second: {fileID: 2800000, guid: 76bfaef9431a84c48b81127f5566c237, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: royal
+    second: {fileID: 2800000, guid: 149c540a9d3fe6b449a46c54d4898448, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: sdasd
+    second: {fileID: 2800000, guid: 89f2d7bc867736b40b9ae72bcf6db869, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'seven wonder '
+    second: {fileID: 2800000, guid: 912d907ba02bb2246b1749505eafcf9e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 1
+    second: {fileID: 2800000, guid: 087b46fed64587d4999dcdfa3d8f43ac, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 10
+    second: {fileID: 2800000, guid: a03e8c7310247a8469d7f59d6f36a21d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 11
+    second: {fileID: 2800000, guid: 848f05136b25d474483011dae538b914, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 12
+    second: {fileID: 2800000, guid: 090e307d76c3e984b9f5d867daee14a6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 13
+    second: {fileID: 2800000, guid: 72052661e53d2ff4b84b95bab36a7734, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 2
+    second: {fileID: 2800000, guid: b9eb7bde08b998843b04415c07898dbb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 3
+    second: {fileID: 2800000, guid: 4bc80a1b30d869e418e4e946a36e276f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 4
+    second: {fileID: 2800000, guid: 9b2c16120ef203f419de5563da753a42, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 5.1
+    second: {fileID: 2800000, guid: c28e3ce806e87b24d95cadee38682525, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 6.1
+    second: {fileID: 2800000, guid: 7e36f1ceedc9c21449466fd22bd8e067, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 7.1
+    second: {fileID: 2800000, guid: 5e51b8aed07d83345840ea0038b54ebf, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 8
+    second: {fileID: 2800000, guid: cc681161839617246ac27f6773a42db1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop 9
+    second: {fileID: 2800000, guid: ef7bc5a1f4a36c94e99ae372d8430596, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: shop kst 1
+    second: {fileID: 2800000, guid: 795857dbc8419f34cb507d593ede723a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'side road 1 '
+    second: {fileID: 2800000, guid: 3daa8f1e841a41746b2c4c801815273d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: tanki_
+    second: {fileID: 2800000, guid: 59c403c8c081e564b91dfb1c01d5590e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: top
+    second: {fileID: 2800000, guid: 134f9ad29024ed64993e15a49e83ab5c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: 'trees-tree '
+    second: {fileID: 2800000, guid: e4e8833f302371246992f18c2fd952ff, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "\xC9l\xE9ments de composition d\xE9corative; cent th\xEAmes de d\xE9coration
+        plane _ Qu\xE9nioux, Gaston _ Free Download, Borrow, and Streaming _ Internet
+        Archive - Copy"
+    second: {fileID: 2800000, guid: 9d891c8dfc8113343a67bc14b8110fe5, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 1
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
