@@ -317,6 +317,23 @@ public static class InspectAcuraPrefab
             Debug.Log("CarStateCanvas (Speedometer & Tachometer) loaded successfully!");
         }
 
+        // 8.6. Setup In-Game Pause Menu (ESC / P keys)
+        string pausePrefabPath = "Assets/RacingGame/Prefabs/UI/PauseMenuCanvas.prefab";
+        GameObject pausePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(pausePrefabPath);
+        if (pausePrefab != null)
+        {
+            var oldPause = GameObject.Find("PauseMenuCanvas");
+            if (oldPause != null) Object.DestroyImmediate(oldPause);
+
+            var pauseInstance = (GameObject)PrefabUtility.InstantiatePrefab(pausePrefab);
+            pauseInstance.name = "PauseMenuCanvas";
+            Debug.Log("PauseMenuCanvas loaded successfully!");
+        }
+        else
+        {
+            PauseMenuBuilder.BuildPauseMenu();
+        }
+
         // 9. Convert all materials on Acura to URP Lit
         Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
         if (urpLit != null)
