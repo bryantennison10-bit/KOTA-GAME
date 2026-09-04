@@ -299,6 +299,24 @@ public static class InspectAcuraPrefab
             cam.transform.position = spawnPos + new Vector3(0, 2.35f, -5.6f);
         }
 
+        // 8.5. Setup Speedometer & Tachometer UI (CarStateCanvas)
+        string uiPrefabPath = "Assets/RacingGame/Prefabs/UI/CarStateCanvas.prefab";
+        GameObject uiPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(uiPrefabPath);
+        if (uiPrefab != null)
+        {
+            var oldUI = GameObject.Find("CarStateCanvas");
+            if (oldUI != null) Object.DestroyImmediate(oldUI);
+
+            var uiInstance = (GameObject)PrefabUtility.InstantiatePrefab(uiPrefab);
+            uiInstance.name = "CarStateCanvas";
+            var carUI = uiInstance.GetComponent<CarStateUI>();
+            if (carUI != null)
+            {
+                carUI.SetTargetCar(carCtrl);
+            }
+            Debug.Log("CarStateCanvas (Speedometer & Tachometer) loaded successfully!");
+        }
+
         // 9. Convert all materials on Acura to URP Lit
         Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
         if (urpLit != null)

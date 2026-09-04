@@ -33,6 +33,7 @@ public class CarController : MonoBehaviour
 
     public float CurrentSpeed   { get; private set; }   // m/s
     public float SpeedInKPH     => CurrentSpeed * 3.6f;
+    public float SpeedInHour    => SpeedInKPH;
     public int   CurrentGear    { get; private set; }
     public float EngineRPM      { get; private set; }
     public float VelocityAngle  { get; private set; }
@@ -44,6 +45,7 @@ public class CarController : MonoBehaviour
     public float Acceleration => currentAcceleration;
     public float Brake => currentBrake;
     public bool IsHandBrake => inHandBrake;
+    public float GetMaxRPM => MaxRPM;
 
     // ─── Rigidbody ───────────────────────────────────────────────────────────
     Rigidbody rb;
