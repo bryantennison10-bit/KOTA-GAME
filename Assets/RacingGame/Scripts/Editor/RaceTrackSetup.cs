@@ -243,7 +243,7 @@ public static class RaceTrackSetup
         finRect.sizeDelta = Vector2.zero;
 
         var finBg = finPanel.AddComponent<Image>();
-        finBg.color = new Color(0.04f, 0.04f, 0.08f, 0.90f);
+        finBg.color = new Color(0.05f, 0.05f, 0.12f, 0.55f); // Semi-transparent — game visible behind panel
         so.FindProperty("finishPanel").objectReferenceValue = finPanel;
 
         // Card Container
@@ -252,7 +252,7 @@ public static class RaceTrackSetup
         var cardRect = card.AddComponent<RectTransform>();
         cardRect.sizeDelta = new Vector2(620, 520);
         var cardImg = card.AddComponent<Image>();
-        cardImg.color = new Color(0.10f, 0.12f, 0.16f, 0.98f);
+        cardImg.color = new Color(0.12f, 0.15f, 0.22f, 0.92f); // Slightly lighter card
 
         // Finish Title
         GameObject finTitle = new GameObject("FinishTitle");

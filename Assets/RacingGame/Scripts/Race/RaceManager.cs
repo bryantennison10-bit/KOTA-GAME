@@ -66,16 +66,50 @@ public class RaceManager : MonoBehaviour
         IsRaceFinished = false;
         IsRaceStarted = false;
 
+        // ── Cleanup: Remove SpaceRaceTrack if accidentally left in Kota scene
+        var spaceTrack = GameObject.Find("SpaceRaceTrack_Root");
+        if (spaceTrack != null)
+        {
+            Destroy(spaceTrack);
+            Debug.Log("[RaceManager] Removed SpaceRaceTrack_Root from Kota scene.");
+        }
+
+        // ── Force-hide FinishResultsPanel by reference OR by name search ───
+        if (finishPanel != null)
+        {
+            finishPanel.SetActive(false);
+        }
+        else
+        {
+            // Reference nahi mili — naam se dhundo
+            var fp = GameObject.Find("FinishResultsPanel");
+            if (fp != null)
+            {
+                fp.SetActive(false);
+                finishPanel = fp; // Auto-assign for later use
+            }
+            // Also try finding in canvas children
+            foreach (var canvas in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var t = canvas.transform.Find("FinishResultsPanel");
+                if (t != null) { t.gameObject.SetActive(false); finishPanel = t.gameObject; }
+            }
+        }
+
+        // ── Force-hide CountdownText ─────────────────────────────────────────
+        if (countdownText != null)
+            countdownText.gameObject.SetActive(false);
+        else
+        {
+            var ct = GameObject.Find("CountdownText");
+            if (ct != null) ct.SetActive(false);
+        }
+
         FindRacers();
         SetupFinishButtons();
 
-        if (finishPanel != null) finishPanel.SetActive(false);
-        if (countdownText != null) countdownText.gameObject.SetActive(false);
-
         if (autoStartCountdown)
-        {
             StartCoroutine(CountdownRoutine());
-        }
     }
 
     private void FindRacers()

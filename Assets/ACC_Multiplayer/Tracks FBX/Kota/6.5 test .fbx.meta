@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 117fb2575969a7940bf6bb914cb23a7b
 ModelImporter:
-  serializedVersion: 21300
+  serializedVersion: 24600
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -1372,8 +1372,7 @@ ModelImporter:
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: Brick Wall Texture Background Stock Photo - Image of brown, texture_
-        15815940
+      name: Brick Wall Texture Background Stock Photo - Image of brown, texture_ 15815940
     second: {fileID: 2800000, guid: 83ac7daed39beea48983c12845d72c1d, type: 3}
   - first:
       type: UnityEngine:Texture2D
@@ -2148,15 +2147,14 @@ ModelImporter:
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: "\xC9l\xE9ments de composition d\xE9corative; cent th\xEAmes de d\xE9coration
-        plane _ Qu\xE9nioux, Gaston _ Free Download, Borrow, and Streaming _ Internet
-        Archive - Copy"
+      name: "\xC9l\xE9ments de composition d\xE9corative; cent th\xEAmes de d\xE9coration plane _ Qu\xE9nioux, Gaston _ Free Download, Borrow, and Streaming _ Internet Archive - Copy"
     second: {fileID: 2800000, guid: 9d891c8dfc8113343a67bc14b8110fe5, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -2164,8 +2162,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 1
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -2188,6 +2184,9 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 1
+    importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
     importCameras: 1
@@ -2205,6 +2204,11 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -2224,6 +2228,7 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
   referencedClips: []
   importAnimation: 1
   humanDescription:
@@ -2248,6 +2253,7 @@ ModelImporter:
   humanoidOversampling: 1
   avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 0
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
   userData: 

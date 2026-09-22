@@ -74,8 +74,9 @@ public class MainShowroomMenuUI : MonoBehaviour
 
     [Header("Track Data")]
     [SerializeField] private Sprite[] trackSprites;
-    [SerializeField] private string[] trackNames = { "Kota Track", "New Delhi", "Mumbai Sea Link", "Jaipur Circuit" };
-    [SerializeField] private string[] trackScenes = { "Kota Track", "Delhi", "Mumbai", "Jaipur Day" };
+    // NOT serialized — always use these exact values (Inspector mein purani values override nahi hongi)
+    private readonly string[] trackNames  = { "Kota City", "Space Race" };
+    private readonly string[] trackScenes = { "Kota_Race", "SpaceRace"  };
     private int currentTrackIdx = 0;
 
     [Header("Audio")]
@@ -262,14 +263,17 @@ public class MainShowroomMenuUI : MonoBehaviour
     private void UpdateTrackDisplay()
     {
         if (trackNameText != null) trackNameText.text = trackNames[currentTrackIdx];
-        if (trackLapsText != null) trackLapsText.text = "3 LAPS â€¢ ASPHALT ROAD";
+
+        // Info text per track
+        string info = currentTrackIdx == 1
+            ? "STRAIGHT RACE  •  3 KM  •  SPACE"
+            : "2 LAPS  •  KOTA CITY ROADS";
+        if (trackLapsText != null) trackLapsText.text = info;
 
         if (trackPreviewImage != null && trackSprites != null && currentTrackIdx < trackSprites.Length)
         {
             if (trackSprites[currentTrackIdx] != null)
-            {
                 trackPreviewImage.sprite = trackSprites[currentTrackIdx];
-            }
         }
         GameDataManager.Instance.SelectedTrackScene = trackScenes[currentTrackIdx];
     }
@@ -279,14 +283,18 @@ public class MainShowroomMenuUI : MonoBehaviour
         PlaySound();
         string sceneToLoad = trackScenes[currentTrackIdx];
 
-        // Always fallback to Kota Track if selected scene is Kota or not found
-        if (sceneToLoad == "Kota Track" || !Application.CanStreamedLevelBeLoaded(sceneToLoad))
+        // Save selection for other systems
+        GameDataManager.Instance.SelectedTrackScene = sceneToLoad;
+
+        // Try loading the selected scene; fallback to Kota_Race
+        if (Application.CanStreamedLevelBeLoaded(sceneToLoad))
         {
-            SceneManager.LoadScene("Kota Track");
+            SceneManager.LoadScene(sceneToLoad);
         }
         else
         {
-            SceneManager.LoadScene(sceneToLoad);
+            Debug.LogWarning($"[TrackSelect] Scene '{sceneToLoad}' not found in Build Settings! Falling back to Kota_Race.");
+            SceneManager.LoadScene("Kota_Race");
         }
     }
 

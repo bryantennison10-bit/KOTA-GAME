@@ -30,6 +30,13 @@ public class AICarController : MonoBehaviour
     private CarController car;
     private bool raceStarted = false;
 
+    // Self-start fallback: agar RaceManager 5s mein signal nahi de toh khud start karo
+    private float autoStartTimer = 0f;
+    private const float AUTO_START_DELAY = 5f;
+
+    // Flip recovery
+    private float flipTimer = 0f;
+
     // Obstacle / Road Avoidance Raycast Parameters
     private float centerRayDist = 25f;
     private float angleRayDist = 20f;
@@ -100,12 +107,42 @@ public class AICarController : MonoBehaviour
     {
         if (rb == null) return;
 
-        // 1. Hold still during 3-2-1 countdown
+        // Auto-start fallback: agar RaceManager 5 seconds mein signal nahi deta
         if (!raceStarted)
         {
-            if (car != null) car.UpdateControls(0f, 0f, true);
-            rb.linearVelocity = Vector3.zero;
+            autoStartTimer += Time.fixedDeltaTime;
+            if (autoStartTimer >= AUTO_START_DELAY)
+            {
+                raceStarted = true;
+                Debug.Log($"[AICarController] {gameObject.name}: Auto-started (no RaceManager signal in {AUTO_START_DELAY}s)");
+            }
+            else
+            {
+                if (car != null) car.UpdateControls(0f, 0f, true);
+                rb.linearVelocity = Vector3.zero;
+                return;
+            }
+        }
+
+        // Flip Recovery: agar car 60° se zyada tilt ho gai
+        float tiltAngle = Vector3.Angle(transform.up, Vector3.up);
+        if (tiltAngle > 60f)
+        {
+            flipTimer += Time.fixedDeltaTime;
+            if (flipTimer > 1.5f)
+            {
+                // Flip back upright
+                transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+                transform.position += Vector3.up * 0.5f;
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+                flipTimer = 0f;
+            }
             return;
+        }
+        else
+        {
+            flipTimer = 0f;
         }
 
         float currentSpeedKPH = rb.linearVelocity.magnitude * 3.6f;

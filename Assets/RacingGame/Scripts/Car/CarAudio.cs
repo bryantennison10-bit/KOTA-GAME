@@ -22,41 +22,93 @@ public class CarAudio : MonoBehaviour
     [Header("Skid Settings")]
     [SerializeField] private float skidThreshold = 0.35f;
 
+    [Header("AI 3D Audio Settings")]
+    [Tooltip("AI cars start fading out past this distance (meters)")]
+    [SerializeField] private float aiMinDistance = 4f;
+    [Tooltip("AI cars become completely silent past this distance (meters)")]
+    [SerializeField] private float aiMaxDistance = 45f;
+    [Tooltip("Max distance from player at which AI collision sounds can be heard")]
+    [SerializeField] private float aiCrashMaxDistance = 30f;
+
     private CarController car;
     private AudioSource engineSource;
     private AudioSource skidSource;
     private AudioSource effectsSource;
 
+    private bool isPlayerCar = false;
+    private Transform listenerTransform;
+
     private void Awake()
     {
         car = GetComponent<CarController>();
+        CheckIfPlayer();
 
         // 1. Engine AudioSource
         engineSource = gameObject.AddComponent<AudioSource>();
         engineSource.loop = true;
-        engineSource.playOnAwake = true;
-        engineSource.spatialBlend = 0.5f;
-        engineSource.volume = minVolume;
+        engineSource.playOnAwake = false;
+        ConfigureSource(engineSource, minVolume);
         engineSource.pitch = minPitch;
 
         // 2. Skid AudioSource
         skidSource = gameObject.AddComponent<AudioSource>();
         skidSource.loop = true;
         skidSource.playOnAwake = false;
-        skidSource.spatialBlend = 0.5f;
-        skidSource.volume = 0f;
+        ConfigureSource(skidSource, 0f);
 
-        // 3. One-shot effects source
+        // 3. One-shot effects source (Crash / Backfire)
         effectsSource = gameObject.AddComponent<AudioSource>();
         effectsSource.loop = false;
         effectsSource.playOnAwake = false;
-        effectsSource.spatialBlend = 0.5f;
+        ConfigureSource(effectsSource, 1f);
+
+        // 4. Disable legacy/unmanaged AudioSources from car prefab to prevent phantom background noise
+        foreach (var stray in GetComponentsInChildren<AudioSource>(true))
+        {
+            if (stray != engineSource && stray != skidSource && stray != effectsSource)
+            {
+                stray.enabled = false;
+                stray.Stop();
+            }
+        }
 
         LoadDefaultClipsIfEmpty();
     }
 
+    private void CheckIfPlayer()
+    {
+        isPlayerCar = CompareTag("Player") ||
+                      GetComponent<UserControl>() != null ||
+                      gameObject.name.ToLower().Contains("player");
+    }
+
+    private void ConfigureSource(AudioSource src, float initialVolume)
+    {
+        if (isPlayerCar)
+        {
+            // Player car: crisp, rich stereo with slight 3D blend
+            src.spatialBlend = 0.25f;
+            src.rolloffMode = AudioRolloffMode.Linear;
+            src.minDistance = 5f;
+            src.maxDistance = 100f;
+            src.dopplerLevel = 0f;
+        }
+        else
+        {
+            // AI car: 100% 3D SPATIAL AUDIO — zero 2D bleed into player's ears!
+            src.spatialBlend = 1.0f;
+            src.rolloffMode = AudioRolloffMode.Linear;
+            src.minDistance = aiMinDistance;
+            src.maxDistance = aiMaxDistance;
+            src.dopplerLevel = 0.5f;
+        }
+        src.volume = initialVolume;
+    }
+
     private void Start()
     {
+        FindListener();
+
         if (engineSource != null && engineIdleClip != null)
         {
             engineSource.clip = engineIdleClip;
@@ -70,19 +122,60 @@ public class CarAudio : MonoBehaviour
         }
     }
 
+    private void FindListener()
+    {
+        var listener = Object.FindAnyObjectByType<AudioListener>();
+        if (listener != null)
+        {
+            listenerTransform = listener.transform;
+        }
+        else
+        {
+            var cam = Camera.main;
+            if (cam != null) listenerTransform = cam.transform;
+        }
+    }
+
     private void Update()
     {
         if (car == null) return;
 
+        // If this is an AI car, check distance to player/listener
+        if (!isPlayerCar)
+        {
+            if (listenerTransform == null) FindListener();
+
+            if (listenerTransform != null)
+            {
+                float dist = Vector3.Distance(transform.position, listenerTransform.position);
+
+                // Beyond max distance, completely silence AI car to eliminate ALL background noise
+                if (dist > aiMaxDistance)
+                {
+                    if (engineSource != null && engineSource.volume > 0f) engineSource.volume = 0f;
+                    if (skidSource != null && skidSource.volume > 0f) skidSource.volume = 0f;
+                    return;
+                }
+            }
+        }
+
         // ── 1. Engine Sound Pitch & Volume ──
         float rpmRatio = Mathf.Clamp01((car.EngineRPM - 700f) / (7000f - 700f));
         float targetPitch = Mathf.Lerp(minPitch, maxPitch, rpmRatio);
-        float targetVolume = Mathf.Lerp(minVolume, maxVolume, rpmRatio * 0.7f + (car.CurrentSpeed > 1f ? 0.3f : 0f));
+        float baseVolume = Mathf.Lerp(minVolume, maxVolume, rpmRatio * 0.7f + (car.CurrentSpeed > 1f ? 0.3f : 0f));
+
+        if (!isPlayerCar && listenerTransform != null)
+        {
+            float dist = Vector3.Distance(transform.position, listenerTransform.position);
+            // Linear distance attenuation for AI engine
+            float distFactor = 1f - Mathf.Clamp01((dist - aiMinDistance) / (aiMaxDistance - aiMinDistance));
+            baseVolume *= distFactor;
+        }
 
         if (engineSource != null)
         {
             engineSource.pitch = Mathf.Lerp(engineSource.pitch, targetPitch, Time.deltaTime * 8f);
-            engineSource.volume = Mathf.Lerp(engineSource.volume, targetVolume, Time.deltaTime * 6f);
+            engineSource.volume = Mathf.Lerp(engineSource.volume, baseVolume, Time.deltaTime * 6f);
         }
 
         // ── 2. Tire Skid / Drift Sound ──
@@ -99,6 +192,13 @@ public class CarAudio : MonoBehaviour
         if (maxSlip > skidThreshold && car.CurrentSpeed > 3f)
         {
             targetSkidVol = Mathf.Clamp01((maxSlip - skidThreshold) * 1.5f);
+
+            if (!isPlayerCar && listenerTransform != null)
+            {
+                float dist = Vector3.Distance(transform.position, listenerTransform.position);
+                float distFactor = 1f - Mathf.Clamp01((dist - aiMinDistance) / (aiMaxDistance - aiMinDistance));
+                targetSkidVol *= distFactor;
+            }
         }
 
         if (skidSource != null)
@@ -112,6 +212,13 @@ public class CarAudio : MonoBehaviour
     {
         if (effectsSource != null && backfireClip != null)
         {
+            // Do not play backfire if AI car is far away
+            if (!isPlayerCar && listenerTransform != null)
+            {
+                float dist = Vector3.Distance(transform.position, listenerTransform.position);
+                if (dist > aiCrashMaxDistance) return;
+            }
+
             effectsSource.pitch = Random.Range(0.9f, 1.15f);
             effectsSource.PlayOneShot(backfireClip, 0.8f);
         }
@@ -121,6 +228,21 @@ public class CarAudio : MonoBehaviour
     {
         if (collision.relativeVelocity.magnitude > 4f && effectsSource != null && crashClip != null)
         {
+            // For AI cars: DO NOT PLAY CRASH SOUND if the car is far away from the player!
+            // This eliminates the annoying "thokne ki awaj" in the background.
+            if (!isPlayerCar)
+            {
+                if (listenerTransform == null) FindListener();
+                if (listenerTransform != null)
+                {
+                    float dist = Vector3.Distance(transform.position, listenerTransform.position);
+                    if (dist > aiCrashMaxDistance)
+                    {
+                        return; // Far away AI collision ignored!
+                    }
+                }
+            }
+
             effectsSource.pitch = Random.Range(0.9f, 1.1f);
             float vol = Mathf.Clamp01(collision.relativeVelocity.magnitude / 20f);
             effectsSource.PlayOneShot(crashClip, vol);

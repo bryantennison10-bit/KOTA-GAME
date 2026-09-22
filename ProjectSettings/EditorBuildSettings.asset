@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/RacingGame/Scenes/RaceScene.unity
     guid: d143cbe8baeadfc4fbefa5f3d9bd7e18
-  - enabled: 1
+  - enabled: 0
     path: Assets/ACC_Multiplayer/Scenes/Kota Track.unity
     guid: ab3c9d488ee17bc45951b6c506935569
   - enabled: 1
