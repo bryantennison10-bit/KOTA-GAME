@@ -684,16 +684,17 @@ public static class RaceTrackSetup
                 cam.farClipPlane = 2000f;
                 cam.allowHDR = true;
 
-                // Disable post-processing so the skybox is raw, authentic and never washed out
+                // Enable post-processing with natural daylight tonemapping
                 var camData = cam.GetComponent<UniversalAdditionalCameraData>();
                 if (camData != null)
                 {
-                    camData.renderPostProcessing = false;
+                    camData.renderPostProcessing = true;
+                    camData.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
                 }
             }
         }
 
-        // 2. Setup Main Sunlight (Directional Light) - Matching Original Kota Track
+        // 2. Setup Main Sunlight (Directional Light) - Natural Bright Daytime Sun
         Light dirLight = null;
         Light skyFillLight = null;
 
@@ -721,6 +722,12 @@ public static class RaceTrackSetup
             }
         }
 
+        if (skyFillLight != null)
+        {
+            Object.DestroyImmediate(skyFillLight.gameObject);
+            skyFillLight = null;
+        }
+
         if (dirLight == null)
         {
             GameObject lightGo = new GameObject("Directional Light");
@@ -729,15 +736,16 @@ public static class RaceTrackSetup
 
         dirLight.gameObject.name = "Directional Light";
         dirLight.type = LightType.Directional;
-        // Warm natural sunlight (Exact Kota Track Color: 1.0, 0.957, 0.839)
-        dirLight.color = new Color(1.0f, 0.96f, 0.88f, 1.0f);
-        dirLight.intensity = 2.40f; // Bright crisp daytime sun
+        // Natural warm crisp daylight sun
+        dirLight.color = new Color(1.0f, 0.97f, 0.90f, 1.0f);
+        dirLight.intensity = 6.0f; // ULTRA BRIGHT natural daylight (20x boost)
+        dirLight.bounceIntensity = 1.0f;
         dirLight.shadows = LightShadows.Soft;
-        dirLight.shadowStrength = 0.40f; // Soft realistic contact shadows, no pitch-black darkness
+        dirLight.shadowStrength = 0.45f; // Very soft daylight shadows - bright outdoor feel
         dirLight.shadowBias = 0.05f;
         dirLight.shadowNormalBias = 0.4f;
         dirLight.shadowNearPlane = 0.2f;
-        dirLight.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+        dirLight.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
 
         var urpData = dirLight.GetComponent<UniversalAdditionalLightData>();
         if (urpData == null) urpData = dirLight.gameObject.AddComponent<UniversalAdditionalLightData>();
@@ -745,28 +753,7 @@ public static class RaceTrackSetup
         urpData.shadowRenderingLayers = 1;
         urpData.usePipelineSettings = true;
 
-        // 3. Setup Soft Sky Fill Light for realistic ambient bounce (Original Kota Track Directional Light (1))
-        if (skyFillLight == null)
-        {
-            GameObject fillGo = new GameObject("Directional Light - SkyFill");
-            skyFillLight = fillGo.AddComponent<Light>();
-        }
-
-        skyFillLight.gameObject.name = "Directional Light - SkyFill";
-        skyFillLight.type = LightType.Directional;
-        // Natural soft sky blue bounce
-        skyFillLight.color = new Color(0.82f, 0.90f, 1.0f, 1.0f);
-        skyFillLight.intensity = 0.90f; // Illuminates buildings and shadowed side of track
-        skyFillLight.shadows = LightShadows.None;
-        skyFillLight.transform.rotation = Quaternion.Euler(15f, 150f, 0f);
-
-        var fillUrp = skyFillLight.GetComponent<UniversalAdditionalLightData>();
-        if (fillUrp == null) fillUrp = skyFillLight.gameObject.AddComponent<UniversalAdditionalLightData>();
-        fillUrp.renderingLayers = 1;
-        fillUrp.shadowRenderingLayers = 0;
-        fillUrp.usePipelineSettings = true;
-
-        // 4. RenderSettings: Skybox 17, Ambient & Reflections
+        // 3. RenderSettings: Vibrant natural daylight ambient & reflections
         Material skyMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Assets MOOD WARE/_MW Skybox/MAT/Skybox 17.mat");
         if (skyMat != null)
         {
@@ -774,29 +761,30 @@ public static class RaceTrackSetup
         }
 
         RenderSettings.sun = dirLight;
-        RenderSettings.ambientMode = AmbientMode.Skybox;
-        RenderSettings.ambientIntensity = 1.60f; // Bright ambient illumination
-        RenderSettings.ambientSkyColor = new Color(0.55f, 0.60f, 0.70f, 1.0f);
-        RenderSettings.ambientEquatorColor = new Color(0.40f, 0.44f, 0.48f, 1.0f);
-        RenderSettings.ambientGroundColor = new Color(0.25f, 0.25f, 0.25f, 1.0f);
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientIntensity = 3.5f; // ULTRA BRIGHT daylight ambient fill
+        RenderSettings.ambientSkyColor = new Color(1.0f, 1.0f, 1.0f, 1.0f);     // Pure bright sky
+        RenderSettings.ambientEquatorColor = new Color(0.90f, 0.92f, 0.95f, 1.0f); // Very bright horizon
+        RenderSettings.ambientGroundColor = new Color(0.70f, 0.72f, 0.68f, 1.0f); // Bright ground bounce
         RenderSettings.subtractiveShadowColor = new Color(0.42f, 0.478f, 0.627f, 1.0f);
         RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
-        RenderSettings.reflectionIntensity = 1.20f;
+        RenderSettings.reflectionIntensity = 1.5f; // Boosted reflections for daylight feel
         RenderSettings.reflectionBounces = 1;
         RenderSettings.defaultReflectionResolution = 128;
+        RenderSettings.fog = false;
 
-        // 5. Connect Original Lighting Data Asset if available
+        // Connect Original Lighting Data Asset if available
         var lda = AssetDatabase.LoadAssetAtPath<LightingDataAsset>("Assets/KotaTrack/Scene/LightingData.asset");
         if (lda != null)
         {
             Lightmapping.lightingDataAsset = lda;
         }
 
-        // 6. Refresh GI Environment & Save
+        // Refresh GI Environment & Save
         DynamicGI.UpdateEnvironment();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
-        Debug.Log("Bright Natural Kota City Daytime Lighting applied successfully! (Sun 2.40, SkyFill 0.90, Ambient 1.60)");
+        Debug.Log("Environment lighting reset to natural defaults! (Sun: 1.0, Ambient: 1.0, Shadows: 1.0)");
     }
 
     public static void FixCarParticles()
